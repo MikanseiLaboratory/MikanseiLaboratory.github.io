@@ -37,7 +37,8 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 
 - ホームは明るい「フレッシュ」テーマです。ホーム専用のスタイルは `src/home.css` にあり、`<html data-theme="fresh">` のときだけ適用されます。
 - プロダクト・ニュース・メンバーなどの内部ページは、従来のダークテーマを維持しています。
-- ホームのパートナー欄は、社名をもとにしたモノグラムのロゴカードです。各社の公式ロゴ画像に差し替える場合は、`index.html` の `.partner-card__logo` 内の `<svg>` を `<img src="/images/partners/..." alt="...">` に置き換えてください。
+- ホームのパートナー欄は、各社の公式サイト・Wikimedia Commons・公式Xアイコンから取得したロゴ画像です（一部は社名をもとにしたワードマーク）。`public/images/partners/` に WebP で保存し、`index.html` から参照しています。ロゴは既定でグレースケール、ホバーでカラーになります。
+- ロゴ画像を差し替える場合は `public/images/partners/` の該当ファイルを置き換えるか、`index.html` の `.partner-card__logo` 内の `<img>` の `src` を変更してください。公式ロゴの提供があった場合は、その画像に差し替えるのが確実です。
 - ロゴ画像は `public/logo-128.png`（白 / ヘッダー・フッター用）、`public/logo-dark.png`（黒 / 構造化データ用）です。
 - ホームの画像は WebP の軽量版（`*-700.webp` / `*-1200.webp` など）を `srcset` で出し分けています。元の JPG / PNG は内部ページと OGP 用に残しています。
 
