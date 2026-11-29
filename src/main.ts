@@ -5,7 +5,7 @@ type NavItem = { id: PageId; href: string; label: string };
 const NAV_ITEMS: NavItem[] = [
   { id: "products", href: "/products/", label: "プロダクト" },
   { id: "news", href: "/news/", label: "ニュース" },
-  { id: "partners", href: "/#partners", label: "パートナー" },
+  { id: "partners", href: "/#partners", label: "採用プロダクション" },
   { id: "members", href: "/members/", label: "メンバー" },
   { id: "contact", href: "/contact/", label: "お問い合わせ" },
 ];
@@ -22,7 +22,7 @@ const PRODUCT_LINKS: { href: string; label: string }[] = [
 
 const SITE_LINKS: { href: string; label: string }[] = [
   { href: "/news/", label: "ニュース" },
-  { href: "/#partners", label: "パートナー" },
+  { href: "/#partners", label: "採用プロダクション" },
   { href: "/#technology", label: "技術スタック" },
   { href: "/members/", label: "メンバー" },
   { href: "/#support", label: "ご支援" },
