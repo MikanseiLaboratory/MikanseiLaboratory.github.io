@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="fresh">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,12 +24,13 @@
     <meta name="twitter:title" content="プロダクト一覧 | 未完成成果物研究所" />
     <meta name="twitter:description" content="配信現場のためのハードウェアとソフトウェア。Iryx、eiviz、Stream Deckプラグイン、OMT Tools、vmix-utility ほか。" />
     <meta name="twitter:image" content="https://mikansei.dev/images/iryx-og.jpg" />
-    <meta name="theme-color" content="#07080b" />
+    <meta name="theme-color" content="#f7f7f4" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="alternate" type="application/rss+xml" title="未完成成果物研究所 ニュース" href="/news/feed.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/home.css" />
     <script type="module" src="/src/main.ts"></script>
     <script type="application/ld+json">
       {
@@ -72,7 +73,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="theme-fresh">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
@@ -129,7 +130,7 @@
                 vMix専用コントロールパネル。現在鋭意開発中。2026年内販売予定。
               </p>
               <ul class="chips">
-                <li class="chip">TC-01 / SW-01</li>
+                <li class="chip">SW-01</li>
                 <li class="chip">Replay RP-00</li>
                 <li class="chip chip--warm">2026年 販売予定</li>
               </ul>
@@ -138,9 +139,9 @@
             <div class="relative min-h-[220px] overflow-hidden border-t border-white/10 lg:border-l lg:border-t-0">
               <img
                 src="/images/iryx-tc00.jpg"
-                alt="Iryx TC-00の試作機。基板に9つのキーと小型ディスプレイを載せている"
-                width="1200"
-                height="900"
+                alt="Iryx TC-00の実機。9つのキーと小型ディスプレイを備えている"
+                width="1000"
+                height="750"
                 class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
                 decoding="async"

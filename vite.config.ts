@@ -14,21 +14,21 @@ function cssBeforeAppScript(): Plugin {
     transformIndexHtml: {
       order: "post",
       handler(html) {
-        const scriptStart = html.indexOf('<script type="module"');
-        if (scriptStart === -1) return html;
-        const scriptEnd = html.indexOf("</script>", scriptStart) + "</script>".length;
-        const scriptTag = html.slice(scriptStart, scriptEnd);
-        if (!scriptTag.includes("/assets/main-")) return html;
+        const stylesheet = /[ \t]*<link rel="stylesheet"[^>]*href="\/assets\/[^"]+"[^>]*>\n?/g;
+        const links: string[] = [];
+        const withoutLinks = html.replace(stylesheet, (tag) => {
+          links.push(tag.trim());
+          return "";
+        });
 
-        const linkStart = html.indexOf('<link rel="stylesheet"', scriptEnd);
-        if (linkStart === -1) return html;
-        const linkEnd = html.indexOf(">", linkStart) + 1;
-        const linkTag = html.slice(linkStart, linkEnd);
-        if (!linkTag.includes("/assets/main-")) return html;
-        if (linkStart < scriptStart) return html;
+        const scriptStart = withoutLinks.indexOf('<script type="module"');
+        if (scriptStart === -1 || links.length === 0) return html;
 
         return (
-          html.slice(0, scriptStart) + linkTag + "\n    " + scriptTag + html.slice(linkEnd)
+          withoutLinks.slice(0, scriptStart) +
+          links.join("\n    ") +
+          "\n    " +
+          withoutLinks.slice(scriptStart)
         );
       },
     },
@@ -50,6 +50,7 @@ export default defineConfig({
         productStreamDeck: resolve(root, "products/streamdeck.html"),
         productSrtUriGenerator: resolve(root, "products/srt-uri-generator.html"),
         productStageTimer: resolve(root, "products/stagetimer.html"),
+        partnersIndex: resolve(root, "partners/index.html"),
         membersIndex: resolve(root, "members/index.html"),
         contactIndex: resolve(root, "contact/index.html"),
         newsIndex: resolve(root, "news/index.html"),

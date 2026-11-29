@@ -35,20 +35,20 @@ function chips(item: NewsItem): string {
 
 const ARROW = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 
-/** ホームのニュース欄（全件をカードで並べる） */
+/** ホームのニュース欄（最新3件をカードで並べる） */
 function homeCard(item: NewsItem): string {
-  return `            <article>
-              <a href="${escapeHtml(item.url)}" class="card card--link flex h-full flex-col p-6" target="_blank" rel="noopener noreferrer">
-                <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                  ${chips(item)}
+  const tags = (item.tags ?? [])
+    .map((tag) => `<span class="news-card__tag">${escapeHtml(tag)}</span>`)
+    .join("");
+  return `            <article class="news-card">
+              <a href="${escapeHtml(item.url)}" class="news-card__link" target="_blank" rel="noopener noreferrer">
+                <div class="news-card__meta">
+                  <time datetime="${item.date}">${dotted(item.date)}</time>
+                  <span class="news-card__cat">${escapeHtml(item.category)}</span>${tags}
                 </div>
-                <h3 class="mt-3 text-lg font-semibold leading-snug tracking-tight text-white">
-                  ${escapeHtml(item.title)}
-                </h3>
-                <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
-                  ${escapeHtml(item.summary)}
-                </p>
-                <span class="link-arrow mt-auto pt-5">
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.summary)}</p>
+                <span class="arrow-link">
                   noteで読む
                   ${ARROW}
                 </span>
@@ -163,7 +163,7 @@ export function newsPlugin(root: string): Plugin {
         const file = ctx.filename;
         if (!file) return html;
         if (file === resolve(root, "index.html")) {
-          const items = loadNews();
+          const items = loadNews().slice(0, 3);
           return html.replace("<!-- news:latest -->", items.map(homeCard).join("\n"));
         }
         if (file === resolve(root, "news/index.html")) {
