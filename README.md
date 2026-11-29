@@ -31,12 +31,12 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 4（`@tailwindcss/vite`）
 
-ヘッダー・フッター・ナビゲーションは `src/main.ts` のカスタム要素（`site-header` / `site-footer` / `social-links`）で生成しています。共通の見た目は `src/style.css` にまとめています。
+ヘッダー・フッター・ナビゲーションは `src/main.ts` のカスタム要素（`site-header` / `site-footer` / `social-links`）で生成しています。共通の見た目は `src/style.css`、サイト全体のライトテーマは `src/home.css` にまとめています。
 
 ## デザイン
 
-- ホームは明るい「フレッシュ」テーマです。ホーム専用のスタイルは `src/home.css` にあり、`<html data-theme="fresh">` のときだけ適用されます。
-- プロダクト・ニュース・メンバーなどの内部ページは、従来のダークテーマを維持しています。
+- サイト全体を明るい「フレッシュ」テーマに統一しています。共通スタイルは `src/home.css` にあり、`<html data-theme="fresh">` のときに適用されます。
+- ヘッダーはライト、フッターはダークで統一しています。プロダクト・ニュース・メンバーなどの内部ページも同じ配色です。
 - ホームのパートナー欄は、各社の公式サイト・Wikimedia Commons・公式Xアイコンから取得したロゴ画像です（一部は社名をもとにしたワードマーク）。`public/images/partners/` に WebP で保存し、`index.html` から参照しています。ロゴは既定でグレースケール、ホバーでカラーになります。
 - ロゴ画像を差し替える場合は `public/images/partners/` の該当ファイルを置き換えるか、`index.html` の `.partner-card__logo` 内の `<img>` の `src` を変更してください。公式ロゴの提供があった場合は、その画像に差し替えるのが確実です。
 - ロゴ画像は `public/logo-128.png`（白 / ヘッダー・フッター用）、`public/logo-dark.png`（黒 / 構造化データ用）です。
@@ -44,7 +44,7 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 
 ## Lighthouse
 
-ホームはモバイル・デスクトップともに Lighthouse 100 を目標にしています（2026-11-29 時点で Performance / Accessibility / Best Practices / SEO の4項目すべて 100）。
+主要ページはモバイル・デスクトップともに Lighthouse 100 を目標にしています（2026-11-29 時点でホームは Performance / Accessibility / Best Practices / SEO の4項目すべて 100）。
 
 ```bash
 npm run build

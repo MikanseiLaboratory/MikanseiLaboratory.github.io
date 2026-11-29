@@ -2141,3 +2141,351 @@
     transform: none;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Inner pages: share the same light theme as the home page.
+   Everything here is scoped to .page-main so the dark footer and
+   the intentionally dark code/console panels keep their contrast.
+   ───────────────────────────────────────────────────────────── */
+.theme-fresh .page-main {
+  color: var(--ink);
+}
+
+/* Headings and body copy */
+.theme-fresh .page-main .display,
+.theme-fresh .page-main .display--page,
+.theme-fresh .page-main .section-title,
+.theme-fresh .page-main .card-title,
+.theme-fresh .page-main .article-title,
+.theme-fresh .page-main .lab-title,
+.theme-fresh .page-main .prose h2,
+.theme-fresh .page-main .prose h3,
+.theme-fresh .page-main .prose strong {
+  color: var(--ink);
+}
+
+.theme-fresh .page-main .lede,
+.theme-fresh .page-main .section-lede,
+.theme-fresh .page-main .card-text,
+.theme-fresh .page-main .article-sub {
+  color: var(--muted);
+}
+
+.theme-fresh .page-main .eyebrow,
+.theme-fresh .page-main .lab-kicker {
+  color: var(--accent);
+}
+
+.theme-fresh .page-main .link-arrow {
+  color: var(--accent);
+}
+
+.theme-fresh .page-main .link-arrow:hover {
+  color: #1e40af;
+}
+
+/* Utility colors */
+.theme-fresh .page-main .text-white {
+  color: var(--ink);
+}
+
+.theme-fresh .page-main .text-zinc-100,
+.theme-fresh .page-main .text-zinc-200 {
+  color: var(--ink-2);
+}
+
+.theme-fresh .page-main .text-zinc-300 {
+  color: #3f4650;
+}
+
+.theme-fresh .page-main .text-zinc-400 {
+  color: var(--muted);
+}
+
+.theme-fresh .page-main .text-zinc-500,
+.theme-fresh .page-main .text-zinc-600 {
+  color: var(--muted-2);
+}
+
+.theme-fresh .page-main [class*="text-cyan-400"] {
+  color: var(--accent);
+}
+
+.theme-fresh .page-main [class*="text-cyan-300"] {
+  color: #0e7490;
+}
+
+.theme-fresh .page-main [class*="text-cyan-200"] {
+  color: #1e40af;
+}
+
+.theme-fresh .page-main [class*="text-amber-200"] {
+  color: #92400e;
+}
+
+/* Borders and flat surfaces */
+.theme-fresh .page-main [class*="border-white"],
+.theme-fresh .page-main [class*="border-zinc-"] {
+  border-color: var(--line);
+}
+
+.theme-fresh .page-main [class*="border-cyan-"] {
+  border-color: rgba(37, 80, 238, 0.28);
+}
+
+.theme-fresh .page-main [class*="bg-white/["],
+.theme-fresh .page-main [class*="bg-zinc-9"],
+.theme-fresh .page-main [class*="bg-zinc-8"] {
+  background-color: #fff;
+}
+
+.theme-fresh .page-main .card,
+.theme-fresh .page-main .tile,
+.theme-fresh .page-main .project-card,
+.theme-fresh .page-main .lab-card,
+.theme-fresh .page-main .media-frame {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.theme-fresh .page-main .card--link:hover,
+.theme-fresh .page-main .tile:hover,
+.theme-fresh .page-main .project-card:hover {
+  border-color: rgba(37, 80, 238, 0.28);
+  background: #fff;
+}
+
+/* Buttons */
+.theme-fresh .page-main .btn--primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.theme-fresh .page-main .btn--primary:hover {
+  background: #1d242c;
+}
+
+.theme-fresh .page-main .btn--ghost {
+  border-color: var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+
+.theme-fresh .page-main .btn--ghost:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.theme-fresh .page-main .btn--quiet {
+  color: var(--muted);
+}
+
+.theme-fresh .page-main a[class*="bg-zinc-9"]:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Chips and badges */
+.theme-fresh .page-main .chip {
+  border-color: var(--line);
+  background: #f4f4ef;
+  color: #4b5563;
+}
+
+.theme-fresh .page-main .chip--accent {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.theme-fresh .page-main .chip--warm {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.theme-fresh .page-main .status-pill--active {
+  background: #ecfdf5;
+  color: #0f766e;
+}
+
+.theme-fresh .page-main .status-pill--dev {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.theme-fresh .page-main .status-pill--research {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.theme-fresh .page-main .status-pill--quiet {
+  background: #f4f4f5;
+  color: #52525b;
+}
+
+/* Breadcrumb */
+.theme-fresh .page-main .breadcrumb,
+.theme-fresh .page-main nav[aria-label="パンくずリスト"] {
+  color: var(--muted-2);
+}
+
+.theme-fresh .page-main .breadcrumb a,
+.theme-fresh .page-main nav[aria-label="パンくずリスト"] a {
+  color: var(--accent);
+}
+
+.theme-fresh .page-main .breadcrumb [aria-current="page"],
+.theme-fresh .page-main nav[aria-label="パンくずリスト"] [aria-current="page"] {
+  color: var(--ink-2);
+}
+
+/* Page hero */
+.theme-fresh .page-main .page-hero {
+  background: radial-gradient(ellipse 70% 60% at 70% 0%, rgba(37, 80, 238, 0.07), transparent 65%);
+  border-bottom: 1px solid var(--line);
+}
+
+.theme-fresh .page-main .page-hero__media {
+  background: #fff;
+  border-color: var(--line);
+}
+
+.theme-fresh .page-main .page-hero__media figcaption {
+  border-color: var(--line);
+  color: var(--muted-2);
+}
+
+.theme-fresh .page-main section[class*="bg-gradient-to-b"] {
+  background: radial-gradient(ellipse 70% 60% at 70% 0%, rgba(37, 80, 238, 0.07), transparent 65%);
+  border-color: var(--line);
+}
+
+/* Prose / docs */
+.theme-fresh .page-main .prose {
+  color: #3f4650;
+}
+
+.theme-fresh .page-main .prose a {
+  color: var(--accent);
+}
+
+.theme-fresh .page-main .prose blockquote {
+  border-color: rgba(37, 80, 238, 0.4);
+  color: var(--ink-2);
+}
+
+.theme-fresh .page-main .prose hr {
+  border-color: var(--line);
+}
+
+.theme-fresh .page-main .prose code {
+  background: #eef2ff;
+  color: #1e40af;
+}
+
+.theme-fresh .page-main .prose pre {
+  border-color: #1f2937;
+  background: #0b0d10;
+  color: #d4d4d8;
+}
+
+.theme-fresh .page-main .prose pre code {
+  background: transparent;
+  color: inherit;
+}
+
+/* Tables */
+.theme-fresh .page-main .table-wrap {
+  border-color: var(--line);
+}
+
+.theme-fresh .page-main .data-table th {
+  border-color: var(--line);
+  background: #f4f4ef;
+  color: var(--muted);
+}
+
+.theme-fresh .page-main .data-table td {
+  border-color: var(--line);
+  color: #3f4650;
+}
+
+/* Callouts */
+.theme-fresh .page-main .callout {
+  border-color: rgba(37, 80, 238, 0.2);
+  background: #eef2ff;
+}
+
+.theme-fresh .page-main .callout p {
+  color: #1e3a8a;
+}
+
+/* Article meta */
+.theme-fresh .page-main .article-meta {
+  color: var(--muted-2);
+}
+
+/* Light version of the Stream Deck key preview */
+.theme-fresh .page-main .key-grid span {
+  border-color: rgba(11, 13, 16, 0.14);
+  background: linear-gradient(180deg, #fff, #ecece7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(11, 13, 16, 0.06);
+}
+
+.theme-fresh .page-main .key-grid span:nth-child(2) {
+  border-color: rgba(37, 80, 238, 0.55);
+  background: radial-gradient(circle at 50% 40%, rgba(37, 80, 238, 0.2), rgba(37, 80, 238, 0.04));
+  box-shadow: 0 0 14px -6px rgba(37, 80, 238, 0.6);
+}
+
+/* Keep intentionally dark panels readable */
+.theme-fresh .page-main [class*="bg-black/"] {
+  background-color: #0b0d10;
+  color: #d4d4d8;
+}
+
+.theme-fresh .page-main [class*="bg-black/"] .text-white,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-100,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-200,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-300,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-400,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-500,
+.theme-fresh .page-main [class*="bg-black/"] .text-zinc-600 {
+  color: #d4d4d8;
+}
+
+.theme-fresh .page-main [class*="bg-black/"] [class*="text-cyan-200"],
+.theme-fresh .page-main [class*="bg-black/"] [class*="text-cyan-300"],
+.theme-fresh .page-main code[class*="bg-black/"] {
+  color: #a5f3fc;
+}
+
+.theme-fresh .page-main [class*="bg-black/"] [class*="text-amber-200"] {
+  color: #fde68a;
+}
+
+/* Accessibility: links in body copy and breadcrumbs must not rely on color alone. */
+.theme-fresh .page-main .breadcrumb a,
+.theme-fresh .page-main nav[aria-label="パンくずリスト"] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(37, 80, 238, 0.35);
+}
+
+.theme-fresh .page-main p a:not(.btn):not(.link-arrow) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(37, 80, 238, 0.35);
+}
+
+.theme-fresh .page-main .footer-link {
+  color: var(--muted);
+}
+
+.theme-fresh .page-main .footer-link:hover {
+  color: var(--accent);
+}

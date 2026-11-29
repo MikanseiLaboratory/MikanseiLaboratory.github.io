@@ -245,8 +245,9 @@ class SiteHeader extends HTMLElement {
 class SiteFooter extends HTMLElement {
   connectedCallback(): void {
     const year = new Date().getFullYear();
-    const fresh = document.documentElement.dataset.theme === "fresh";
-    const contactBand = fresh
+    const current = document.querySelector("site-header")?.getAttribute("data-current");
+    const isHome = current === "home";
+    const contactBand = isHome
       ? ""
       : `<div class="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
             <div>
