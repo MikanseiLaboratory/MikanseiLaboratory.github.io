@@ -5,7 +5,7 @@ type NavItem = { id: PageId; href: string; label: string };
 const NAV_ITEMS: NavItem[] = [
   { id: "products", href: "/products/", label: "プロダクト" },
   { id: "news", href: "/news/", label: "ニュース" },
-  { id: "partners", href: "/#partners", label: "採用プロダクション" },
+  { id: "partners", href: "/#partners", label: "パートナー" },
   { id: "members", href: "/members/", label: "メンバー" },
   { id: "contact", href: "/contact/", label: "お問い合わせ" },
 ];
@@ -22,7 +22,7 @@ const PRODUCT_LINKS: { href: string; label: string }[] = [
 
 const SITE_LINKS: { href: string; label: string }[] = [
   { href: "/news/", label: "ニュース" },
-  { href: "/#partners", label: "採用プロダクション" },
+  { href: "/#partners", label: "パートナー" },
   { href: "/#technology", label: "技術スタック" },
   { href: "/members/", label: "メンバー" },
   { href: "/#support", label: "ご支援" },
@@ -135,10 +135,10 @@ class SiteHeader extends HTMLElement {
         <div class="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-3 px-5 md:h-[4.5rem] md:px-8">
           <a href="${homeHref}" class="brand">
             <img
-              src="/logo.png"
+              src="/logo-128.png"
               alt=""
-              width="512"
-              height="512"
+              width="128"
+              height="128"
               class="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
               decoding="async"
             />
@@ -190,7 +190,6 @@ class SiteHeader extends HTMLElement {
           </div>
         </div>
       </header>
-      ${home ? "" : '<div class="h-16 md:h-[4.5rem]" aria-hidden="true"></div>'}
     `;
 
     const toggle = this.querySelector<HTMLButtonElement>("[data-menu-toggle]");
@@ -246,6 +245,15 @@ class SiteHeader extends HTMLElement {
 class SiteFooter extends HTMLElement {
   connectedCallback(): void {
     const year = new Date().getFullYear();
+    const fresh = document.documentElement.dataset.theme === "fresh";
+    const contactBand = fresh
+      ? ""
+      : `<div class="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="eyebrow">Contact</p>
+            </div>
+            <a class="btn btn--primary" href="/contact/">お問い合わせ</a>
+          </div>`;
     const productLinks = PRODUCT_LINKS.map(
       (link) => `<li><a class="footer-link" href="${link.href}">${link.label}</a></li>`,
     ).join("");
@@ -261,17 +269,12 @@ class SiteFooter extends HTMLElement {
     this.innerHTML = `
       <footer class="site-footer">
         <div class="shell py-14 md:py-20">
-          <div class="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p class="eyebrow">Contact</p>
-            </div>
-            <a class="btn btn--primary" href="/contact/">お問い合わせ</a>
-          </div>
+          ${contactBand}
 
           <div class="grid gap-10 pt-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_0.7fr]">
             <div>
               <a href="/" class="brand">
-                <img src="/logo.png" alt="" width="512" height="512" class="h-9 w-9 object-contain" decoding="async" />
+                <img src="/logo-128.png" alt="" width="128" height="128" class="h-9 w-9 object-contain" decoding="async" />
                 <span class="flex flex-col">
                   <span class="text-sm font-semibold text-white">未完成成果物研究所</span>
                   <span class="font-mono text-[9px] uppercase tracking-[0.24em] text-zinc-500">Mikansei Laboratory</span>
@@ -316,10 +319,3 @@ class SiteFooter extends HTMLElement {
 customElements.define("social-links", SocialLinks);
 customElements.define("site-header", SiteHeader);
 customElements.define("site-footer", SiteFooter);
-
-const sceneCanvas = document.querySelector<HTMLCanvasElement>("#lab-scene");
-if (sceneCanvas) {
-  void import("./scene").then(({ mountLabScene }) => {
-    mountLabScene(sceneCanvas);
-  });
-}

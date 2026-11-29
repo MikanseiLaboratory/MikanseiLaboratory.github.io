@@ -1,13 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans JP", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
   --color-lab-bg: #07080b;
   --color-lab-surface: #0c0f15;
   --color-lab-line: rgba(255, 255, 255, 0.09);
   --color-lab-accent: #22d3ee;
+  /* Small labels used to sit just under WCAG AA on the near-black background. */
+  --color-zinc-500: #8b8f98;
 }
 
 @layer base {
@@ -41,65 +43,23 @@
 }
 
 @layer components {
-  /* ── Background ─────────────────────────────────────────── */
-  .lab-scene,
-  .lab-fallback {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .lab-scene {
-    opacity: 0.75;
-  }
-
-  .lab-veil {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 52% 48% at 26% 40%, rgba(7, 8, 11, 0.82), transparent 72%),
-      linear-gradient(to bottom, rgba(7, 8, 11, 0.55), rgba(7, 8, 11, 0.8) 55%, #07080b 96%);
-  }
-
-  .lab-fallback {
-    background:
-      radial-gradient(ellipse 70% 55% at 72% 48%, rgba(34, 211, 238, 0.16), transparent 58%),
-      radial-gradient(ellipse 50% 40% at 30% 20%, rgba(99, 102, 241, 0.1), transparent 50%),
-      #07080b;
-  }
-
-  .site-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 45% at 78% 8%, rgba(34, 211, 238, 0.1), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 8% 30%, rgba(99, 102, 241, 0.08), transparent 55%),
-      #07080b;
-  }
-
-  .site-canvas::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
-  }
-
   /* ── Layout primitives ──────────────────────────────────── */
   .page-main {
     position: relative;
     z-index: 10;
+  }
+
+  /* The header is fixed. Reserve its height on inner pages so the
+     JS-upgraded custom element does not shift the document. */
+  site-header:not([data-current="home"]) {
+    display: block;
+    height: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    site-header:not([data-current="home"]) {
+      height: 4.5rem;
+    }
   }
 
   .shell {

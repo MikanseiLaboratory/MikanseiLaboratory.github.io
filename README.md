@@ -10,7 +10,7 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 
 | URL | 内容 |
 | --- | --- |
-| `/` | ホーム。ニュース、プロダクト、コミュニティ、メンバー、問い合わせ |
+| `/` | ホーム。ヒーロー、導入企業、プロダクト、技術スタック、ニュース、メンバー、FAQ、問い合わせ |
 | `/products/` | プロダクト一覧 |
 | `/products/iryx.html` | Iryx（vMix向けハードウェアコントロールパネル） |
 | `/products/eiviz.html` | eiviz（ソフトウェアスイッチャー） |
@@ -32,6 +32,26 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 - [Tailwind CSS](https://tailwindcss.com/) 4（`@tailwindcss/vite`）
 
 ヘッダー・フッター・ナビゲーションは `src/main.ts` のカスタム要素（`site-header` / `site-footer` / `social-links`）で生成しています。共通の見た目は `src/style.css` にまとめています。
+
+## デザイン
+
+- ホームは明るい「フレッシュ」テーマです。ホーム専用のスタイルは `src/home.css` にあり、`<html data-theme="fresh">` のときだけ適用されます。
+- プロダクト・ニュース・メンバーなどの内部ページは、従来のダークテーマを維持しています。
+- ホームのパートナー欄は、社名をもとにしたモノグラムのロゴカードです。各社の公式ロゴ画像に差し替える場合は、`index.html` の `.partner-card__logo` 内の `<svg>` を `<img src="/images/partners/..." alt="...">` に置き換えてください。
+- ロゴ画像は `public/logo-128.png`（白 / ヘッダー・フッター用）、`public/logo-dark.png`（黒 / 構造化データ用）です。
+- ホームの画像は WebP の軽量版（`*-700.webp` / `*-1200.webp` など）を `srcset` で出し分けています。元の JPG / PNG は内部ページと OGP 用に残しています。
+
+## Lighthouse
+
+ホームはモバイル・デスクトップともに Lighthouse 100 を目標にしています（2026-11-29 時点で Performance / Accessibility / Best Practices / SEO の4項目すべて 100）。
+
+```bash
+npm run build
+npm run preview -- --port 4173
+npx lighthouse http://localhost:4173/ --only-categories=performance,accessibility,best-practices,seo
+```
+
+外部フォントは読み込まず、OS のシステムフォントを使います。WebGL の背景は使用していません。
 
 ## 開発
 
@@ -60,7 +80,7 @@ npm run preview
 
 ニュースは `data/news.json` が唯一の情報源です。配列の先頭に 1 件追加するだけで、次の 3 か所に自動で反映されます（`news-plugin.ts`）。
 
-- ホームのニュース欄（全件をカードで表示）
+- ホームのニュース欄（最新3件をカードで表示）
 - `/news/` の一覧と `ItemList` の構造化データ
 - `/news/feed.xml`（RSS）
 
