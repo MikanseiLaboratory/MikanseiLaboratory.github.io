@@ -5,7 +5,7 @@ type NavItem = { id: PageId; href: string; label: string };
 const NAV_ITEMS: NavItem[] = [
   { id: "products", href: "/products/", label: "プロダクト" },
   { id: "news", href: "/news/", label: "ニュース" },
-  { id: "partners", href: "/#partners", label: "採用プロダクション" },
+  { id: "partners", href: "/partners/", label: "パートナー" },
   { id: "members", href: "/members/", label: "メンバー" },
   { id: "contact", href: "/contact/", label: "お問い合わせ" },
 ];
@@ -22,7 +22,7 @@ const PRODUCT_LINKS: { href: string; label: string }[] = [
 
 const SITE_LINKS: { href: string; label: string }[] = [
   { href: "/news/", label: "ニュース" },
-  { href: "/#partners", label: "採用プロダクション" },
+  { href: "/partners/", label: "パートナー" },
   { href: "/#technology", label: "技術スタック" },
   { href: "/members/", label: "メンバー" },
   { href: "/#support", label: "ご支援" },
@@ -77,22 +77,42 @@ function isCurrent(current: PageId, id: PageId): boolean {
 }
 
 function desktopNav(current: PageId): string {
-  return NAV_ITEMS.map(
-    (item) =>
-      `<a href="${item.href}" class="nav-link"${isCurrent(current, item.id) ? ' aria-current="page"' : ""}>${item.label}</a>`,
-  ).join("");
+  return NAV_ITEMS.map((item) => {
+    if (item.id === "products") {
+      return `<div class="nav-dropdown">
+        <a href="${item.href}" class="nav-link nav-dropdown__trigger"${isCurrent(current, item.id) ? ' aria-current="page"' : ""}>
+          ${item.label}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown__panel" role="group" aria-label="プロダクト一覧">
+          ${PRODUCT_LINKS.map((link) => `<a class="nav-dropdown__item" href="${link.href}">${link.label}</a>`).join("")}
+          <a class="nav-dropdown__all" href="/products/">すべてのプロダクト</a>
+        </div>
+      </div>`;
+    }
+    return `<a href="${item.href}" class="nav-link"${isCurrent(current, item.id) ? ' aria-current="page"' : ""}>${item.label}</a>`;
+  }).join("");
 }
 
 function mobileNav(current: PageId): string {
-  return NAV_ITEMS.map(
-    (item) =>
-      `<a href="${item.href}" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"${
-        isCurrent(current, item.id) ? ' aria-current="page"' : ""
-      }>
+  return NAV_ITEMS.map((item) => {
+    const link = `<a href="${item.href}" class="flex items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-zinc-200 transition-colors hover:bg-white/[0.06] hover:text-white"${
+      isCurrent(current, item.id) ? ' aria-current="page"' : ""
+    }>
         <span>${item.label}</span>
         <svg class="h-4 w-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>`,
-  ).join("");
+      </a>`;
+    if (item.id !== "products") return link;
+    return `<div class="mobile-nav-group">
+      ${link}
+      <details class="mobile-products">
+        <summary>プロダクト一覧</summary>
+        <div class="mobile-products__links">
+          ${PRODUCT_LINKS.map((product) => `<a href="${product.href}">${product.label}</a>`).join("")}
+        </div>
+      </details>
+    </div>`;
+  }).join("");
 }
 
 class SocialLinks extends HTMLElement {

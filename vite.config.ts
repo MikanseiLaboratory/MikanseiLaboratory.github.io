@@ -50,6 +50,7 @@ export default defineConfig({
         productStreamDeck: resolve(root, "products/streamdeck.html"),
         productSrtUriGenerator: resolve(root, "products/srt-uri-generator.html"),
         productStageTimer: resolve(root, "products/stagetimer.html"),
+        partnersIndex: resolve(root, "partners/index.html"),
         membersIndex: resolve(root, "members/index.html"),
         contactIndex: resolve(root, "contact/index.html"),
         newsIndex: resolve(root, "news/index.html"),
