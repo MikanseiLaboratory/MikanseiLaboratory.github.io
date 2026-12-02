@@ -21,6 +21,10 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function normalizeSlash(value: string): string {
+  return value.replace(/\\/g, "/");
+}
+
 function dotted(date: string): string {
   return date.replace(/-/g, ".");
 }
@@ -150,6 +154,10 @@ ${itemXml}
 export function newsPlugin(root: string): Plugin {
   const newsFile = resolve(root, "data/news.json");
 
+  /** Windows では `ctx.filename` が `/` 区切りで渡ってくるため、比較前に区切りを揃える。 */
+  const samePath = (a: string, b: string) => normalizeSlash(a) === normalizeSlash(b);
+  const page = (name: string) => resolve(root, name);
+
   function loadNews(): NewsItem[] {
     const parsed = JSON.parse(readFileSync(newsFile, "utf-8")) as NewsItem[];
     return [...parsed].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
@@ -162,11 +170,11 @@ export function newsPlugin(root: string): Plugin {
       handler(html, ctx) {
         const file = ctx.filename;
         if (!file) return html;
-        if (file === resolve(root, "index.html")) {
+        if (samePath(file, page("index.html"))) {
           const items = loadNews().slice(0, 3);
           return html.replace("<!-- news:latest -->", items.map(homeCard).join("\n"));
         }
-        if (file === resolve(root, "news/index.html")) {
+        if (samePath(file, page("news/index.html"))) {
           const items = loadNews();
           return html
             .replace("<!-- news:list -->", items.map(listItem).join("\n"))
