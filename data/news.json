@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "サードパーティのATEMコントローラーを開発している",
+    "summary": "Iryxの技術を流用したATEM向けコントロールパネル。LANとUSB-Cの2系統で接続し、2027年中の展開を予定しています。",
+    "url": "https://note.com/hiiraginil/n/ndf5b37b2b57e",
+    "category": "開発",
+    "tags": ["ATEM"]
+  },
+  {
     "date": "2026-11-23",
     "title": "篝火#16で開発中機材の試験運用をしました",
     "summary": "East Geek Smashと無明遊者での評価。現場で出た声と、eivizの試験運用の記録。",
