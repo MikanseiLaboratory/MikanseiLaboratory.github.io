@@ -7,13 +7,13 @@
     <title>マルチビュープリセット — vmix-utility | 未完成成果物研究所</title>
     <meta
       name="description"
-      content="vMixのBlank入力のレイヤーにそのまま入れられる、マルチビューのレイアウトプリセット集。2×2、3×3、本番＋プレビュー＋8分割などの分割と、入力するPan／Zoomの数値をまとめています。"
+      content="vMix標準のレイアウトと重ならない、非対称なマルチビューの分割集。本番＋8分割、中央フォーカス、帯状の一覧など、レイヤーにそのまま入れられるPan／Zoomの数値をまとめています。"
     />
     <link rel="canonical" href="https://mikansei.dev/wiki/presets.html" />
     <meta property="og:title" content="マルチビュープリセット — vmix-utility" />
     <meta
       property="og:description"
-      content="vMixのレイヤーにそのまま入れられる、マルチビューの分割と座標の一覧。"
+      content="vMix標準と重ならない非対称レイアウトの分割と座標の一覧。"
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://mikansei.dev/wiki/presets.html" />
@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="マルチビュープリセット — vmix-utility" />
     <meta
       name="twitter:description"
-      content="vMixのレイヤーにそのまま入れられる、マルチビューの分割と座標の一覧。"
+      content="vMix標準と重ならない非対称レイアウトの分割と座標の一覧。"
     />
     <meta name="twitter:image" content="https://mikansei.dev/images/wiki/multiview-output.png" />
     <meta name="theme-color" content="#f7f7f4" />
@@ -43,7 +43,7 @@
           {
             "@type": "TechArticle",
             "headline": "マルチビュープリセット",
-            "description": "vMixのレイヤーにそのまま入れられる、マルチビューの分割と座標の一覧。",
+            "description": "vMix標準と重ならない、非対称なマルチビューの分割と座標の一覧。",
             "url": "https://mikansei.dev/wiki/presets.html",
             "inLanguage": "ja",
             "dateModified": "2026-12-10",
@@ -91,11 +91,48 @@
             マルチビューの分割は、<br class="hidden md:block" />数値で入れると一発で揃う
           </h1>
           <p class="lede">
-            vMixのLayersタブでレイヤーをドラッグして位置を合わせるのは、枚数が増えるほど時間がかかります。ここではKairosやeivizが用意している分割と同じ構成を、vMixのレイヤーにそのまま入力できる数値にして並べました。プリセットを選び、レイヤーごとにPan / Zoomを入れるだけで揃います。
+            vMixのLayersタブでレイヤーをドラッグして位置を合わせるのは、枚数が増えるほど時間がかかります。ここでは非対称な分割や中央フォーカスなど、vMix標準のプリセットでは作れない形を、レイヤーにそのまま入力できる数値にして並べました。
           </p>
           <div class="callout mt-8">
             <p>
-              迷ったら <a href="#previewprogram8">PreviewProgram8</a>（本番・プレビューを大きく、残りを下段に8分割）を使ってください。vMixのマルチビューで最も一般的な構成で、Multiviewerの枠とも相性がいい形です。
+              迷ったら <a href="#previewprogram8">本番・プレビュー＋8分割</a> を使ってください。vMixのマルチビューで最も一般的な構成で、Multiviewerの枠とも相性がいい形です。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="ps-overlap">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Before you pick</p>
+            <h2 id="ps-overlap" class="section-title">均等な2×2と3×3は、vMix標準のプリセットで足りる</h2>
+            <p class="section-lede">
+              vMixのLayersタブには、標準で4つのレイアウトが用意されています。サムネイルを押すだけで並ぶので、この4つに当てはまる形はここには載せていません。
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">vMix標準のレイアウトプリセット</caption>
+              <thead>
+                <tr>
+                  <th scope="col">vMix標準</th>
+                  <th scope="col">形</th>
+                  <th scope="col">このページでの扱い</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>PIP</td><td>全画面＋右下に小窓1枚</td><td>2枚に拡張した<a href="#pipdouble">PIPダブル</a>のみ掲載</td></tr>
+                <tr><td>2×2</td><td>均等4分割</td><td>掲載しない（vMixのサムネイルで足りる）</td></tr>
+                <tr><td>余白付き2×2</td><td>間隔を空けた4分割</td><td>掲載しない</td></tr>
+                <tr><td>3×3</td><td>均等9分割</td><td>掲載しない</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-8">
+            <p>
+              均等な格子が欲しいときは、vMixのLayersタブでサムネイルを押すのが最短です。このページは、格子では表現できない比率や、主役を決めた非対称の形を担当します。
             </p>
           </div>
         </div>
@@ -112,7 +149,7 @@
               vMixのBlank入力で「Input Settings」→「Layers」を開き、レイヤーを選んで「Edit」を押すとPan / Zoomの入力欄が出ます。下の表の値をそのまま入れてください。Zoomは倍率（0.5なら縦横とも半分）、Panは画面中心からのずれ（0が中央、±1が端）です。
             </p>
             <p>
-              レイヤー番号は下の表の順番どおりに割り当てます。たとえばPreviewProgram8なら、レイヤー1が本番、レイヤー2がプレビュー、レイヤー3〜10が下段の8枚になります。映像の割り当ては後から入れ替えても構いません。
+              レイヤー番号は下の表の順番どおりに割り当てます。映像の割り当ては後から入れ替えても構いません。番号が大きいほど手前に描かれるので、小窓が重なるPIPダブルのような形では順番が効きます。
             </p>
           </div>
           <div class="callout">
@@ -127,9 +164,9 @@
         <div class="shell">
           <div class="section-head">
             <p class="eyebrow">Preset 1</p>
-            <h2 id="ps-previewprogram8" class="section-title">PreviewProgram8: 本番・プレビューを大きく、下段に8枚</h2>
+            <h2 id="ps-previewprogram8" class="section-title">本番・プレビューを大きく、下段に8枚</h2>
           </div>
-          <div class="prose"><p>本番とプレビューを上段に大きく2枚、下段に8枚を並べます。下段は 4列×2行 の均等割りです。</p></div>
+          <div class="prose"><p>上段に本番とプレビューを半分ずつ、下段に4列×2行の8枚を並べます。vMix標準のPIPより本番が小さくならず、下段で全体を監視できます。Multiviewerの枠とも相性がいい既定形です。</p></div>
           <div class="wiki-preset">
             <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:50%;height:50%">1</span><span style="left:50%;top:0%;width:50%;height:50%">2</span><span style="left:0%;top:50%;width:25%;height:25%">3</span><span style="left:25%;top:50%;width:25%;height:25%">4</span><span style="left:50%;top:50%;width:25%;height:25%">5</span><span style="left:75%;top:50%;width:25%;height:25%">6</span><span style="left:0%;top:75%;width:25%;height:25%">7</span><span style="left:25%;top:75%;width:25%;height:25%">8</span><span style="left:50%;top:75%;width:25%;height:25%">9</span><span style="left:75%;top:75%;width:25%;height:25%">10</span></div><figcaption>10枚</figcaption></figure>
             <div class="table-wrap"><table class="data-table"><caption class="sr-only">10枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>960 × 540</td><td>-0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">2</th><td>960 × 0</td><td>960 × 540</td><td>0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">3</th><td>0 × 540</td><td>480 × 270</td><td>-0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">4</th><td>480 × 540</td><td>480 × 270</td><td>-0.25</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">5</th><td>960 × 540</td><td>480 × 270</td><td>0.25</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">6</th><td>1440 × 540</td><td>480 × 270</td><td>0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">7</th><td>0 × 810</td><td>480 × 270</td><td>-0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">8</th><td>480 × 810</td><td>480 × 270</td><td>-0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">9</th><td>960 × 810</td><td>480 × 270</td><td>0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">10</th><td>1440 × 810</td><td>480 × 270</td><td>0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr></tbody></table></div>
@@ -137,27 +174,13 @@
         </div>
       </section>
 
-      <section class="section section--tight" aria-labelledby="ps-previewprogram2">
-        <div class="shell">
-          <div class="section-head">
-            <p class="eyebrow">Preset 2</p>
-            <h2 id="ps-previewprogram2" class="section-title">PreviewProgram2: 上段2枚、下段2枚の4分割</h2>
-          </div>
-          <div class="prose"><p>上段に本番とプレビュー、下段に2枚。合計4枚で、迷ったらこれでも足ります。</p></div>
-          <div class="wiki-preset">
-            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:50%;height:50%">1</span><span style="left:50%;top:0%;width:50%;height:50%">2</span><span style="left:0%;top:50%;width:50%;height:50%">3</span><span style="left:50%;top:50%;width:50%;height:50%">4</span></div><figcaption>4枚</figcaption></figure>
-            <div class="table-wrap"><table class="data-table"><caption class="sr-only">4枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>960 × 540</td><td>-0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">2</th><td>960 × 0</td><td>960 × 540</td><td>0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">3</th><td>0 × 540</td><td>960 × 540</td><td>-0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">4</th><td>960 × 540</td><td>960 × 540</td><td>0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr></tbody></table></div>
-          </div>
-        </div>
-      </section>
-
       <section class="section section--tight" aria-labelledby="ps-quad4">
         <div class="shell">
           <div class="section-head">
-            <p class="eyebrow">Preset 3</p>
-            <h2 id="ps-quad4" class="section-title">Quad4: 1枚だけを4分割する</h2>
+            <p class="eyebrow">Preset 2</p>
+            <h2 id="ps-quad4" class="section-title">1枚だけをさらに4分割する</h2>
           </div>
-          <div class="prose"><p>左上の1枚だけをさらに4分割し、残り3枚はそのまま。注目したい入力が1つあるときに使います。</p></div>
+          <div class="prose"><p>左上の1枚を2×2に割り、残り3枚はそのまま残します。注目したい入力が1つだけあるときに、全体を見ながらその1つを細かく見られます。</p></div>
           <div class="wiki-preset">
             <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:25%;height:25%">1</span><span style="left:25%;top:0%;width:25%;height:25%">2</span><span style="left:0%;top:25%;width:25%;height:25%">3</span><span style="left:25%;top:25%;width:25%;height:25%">4</span><span style="left:50%;top:0%;width:50%;height:50%">5</span><span style="left:0%;top:50%;width:50%;height:50%">6</span><span style="left:50%;top:50%;width:50%;height:50%">7</span></div><figcaption>7枚</figcaption></figure>
             <div class="table-wrap"><table class="data-table"><caption class="sr-only">7枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>480 × 270</td><td>-0.75</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">2</th><td>480 × 0</td><td>480 × 270</td><td>-0.25</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">3</th><td>0 × 270</td><td>480 × 270</td><td>-0.75</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">4</th><td>480 × 270</td><td>480 × 270</td><td>-0.25</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">5</th><td>960 × 0</td><td>960 × 540</td><td>0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">6</th><td>0 × 540</td><td>960 × 540</td><td>-0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">7</th><td>960 × 540</td><td>960 × 540</td><td>0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr></tbody></table></div>
@@ -168,10 +191,10 @@
       <section class="section section--tight" aria-labelledby="ps-large5">
         <div class="shell">
           <div class="section-head">
-            <p class="eyebrow">Preset 4</p>
-            <h2 id="ps-large5" class="section-title">Large5: 大きな1枚と周囲5枚</h2>
+            <p class="eyebrow">Preset 3</p>
+            <h2 id="ps-large5" class="section-title">大きな1枚と周囲5枚</h2>
           </div>
-          <div class="prose"><p>左上に大きな1枚、残りを周囲に5枚。3×3 のグリッドのうち、左上の 2×2 を1枚に統合した形です。</p></div>
+          <div class="prose"><p>左上に2/3サイズの1枚、残りを3×3グリッドの外周5枚で埋めます。1枚を主役にしつつ、周囲で別カメラを確認したい形です。</p></div>
           <div class="wiki-preset">
             <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:66.667%;height:66.667%">1</span><span style="left:66.667%;top:0%;width:33.333%;height:33.333%">2</span><span style="left:66.667%;top:33.333%;width:33.333%;height:33.333%">3</span><span style="left:0%;top:66.667%;width:33.333%;height:33.333%">4</span><span style="left:33.333%;top:66.667%;width:33.333%;height:33.333%">5</span><span style="left:66.667%;top:66.667%;width:33.333%;height:33.333%">6</span></div><figcaption>6枚</figcaption></figure>
             <div class="table-wrap"><table class="data-table"><caption class="sr-only">6枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1280 × 720</td><td>-0.333</td><td>0.333</td><td>0.667 × 0.667</td></tr><tr><th scope="row">2</th><td>1280 × 0</td><td>640 × 360</td><td>0.667</td><td>0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">3</th><td>1280 × 360</td><td>640 × 360</td><td>0.667</td><td>0</td><td>0.333 × 0.333</td></tr><tr><th scope="row">4</th><td>0 × 720</td><td>640 × 360</td><td>-0.667</td><td>-0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">5</th><td>640 × 720</td><td>640 × 360</td><td>0</td><td>-0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">6</th><td>1280 × 720</td><td>640 × 360</td><td>0.667</td><td>-0.667</td><td>0.333 × 0.333</td></tr></tbody></table></div>
@@ -179,85 +202,100 @@
         </div>
       </section>
 
-      <section class="section section--tight" aria-labelledby="ps-grid2x2">
+      <section class="section section--tight" aria-labelledby="ps-split2thirds">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Preset 4</p>
+            <h2 id="ps-split2thirds" class="section-title">2:1で左右に割る</h2>
+          </div>
+          <div class="prose"><p>主要映像を左に2/3、補助映像を右に1/3。均等な2分割より主役がはっきりします。vMix標準のPIPのように映像を重ねないので、両方が隠れません。</p></div>
+          <div class="wiki-preset">
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:66.667%;height:100%">1</span><span style="left:66.667%;top:0%;width:33.333%;height:100%">2</span></div><figcaption>2枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">2枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1280 × 1080</td><td>-0.333</td><td>0</td><td>0.667 × 1</td></tr><tr><th scope="row">2</th><td>1280 × 0</td><td>640 × 1080</td><td>0.667</td><td>0</td><td>0.333 × 1</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="ps-bigleft2right">
         <div class="shell">
           <div class="section-head">
             <p class="eyebrow">Preset 5</p>
-            <h2 id="ps-grid2x2" class="section-title">2×2: 均等4分割</h2>
+            <h2 id="ps-bigleft2right" class="section-title">左に大1枚、右に2枚を縦積み</h2>
           </div>
-          <div class="prose"><p>均等な4分割。もっとも単純で、カメラが4台のときの基本形です。</p></div>
+          <div class="prose"><p>左2/3を主映像、右1/3を上下2段に。2カメラの切り返しを同時に見たいときに使います。</p></div>
           <div class="wiki-preset">
-            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:50%;height:50%">1</span><span style="left:50%;top:0%;width:50%;height:50%">2</span><span style="left:0%;top:50%;width:50%;height:50%">3</span><span style="left:50%;top:50%;width:50%;height:50%">4</span></div><figcaption>4枚</figcaption></figure>
-            <div class="table-wrap"><table class="data-table"><caption class="sr-only">4枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>960 × 540</td><td>-0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">2</th><td>960 × 0</td><td>960 × 540</td><td>0.5</td><td>0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">3</th><td>0 × 540</td><td>960 × 540</td><td>-0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr><tr><th scope="row">4</th><td>960 × 540</td><td>960 × 540</td><td>0.5</td><td>-0.5</td><td>0.5 × 0.5</td></tr></tbody></table></div>
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:66.667%;height:100%">1</span><span style="left:66.667%;top:0%;width:33.333%;height:50%">2</span><span style="left:66.667%;top:50%;width:33.333%;height:50%">3</span></div><figcaption>3枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">3枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1280 × 1080</td><td>-0.333</td><td>0</td><td>0.667 × 1</td></tr><tr><th scope="row">2</th><td>1280 × 0</td><td>640 × 540</td><td>0.667</td><td>0.5</td><td>0.333 × 0.5</td></tr><tr><th scope="row">3</th><td>1280 × 540</td><td>640 × 540</td><td>0.667</td><td>-0.5</td><td>0.333 × 0.5</td></tr></tbody></table></div>
           </div>
         </div>
       </section>
 
-      <section class="section section--tight" aria-labelledby="ps-grid3x3">
+      <section class="section section--tight" aria-labelledby="ps-bigtop2bottom">
         <div class="shell">
           <div class="section-head">
             <p class="eyebrow">Preset 6</p>
-            <h2 id="ps-grid3x3" class="section-title">3×3: 均等9分割</h2>
+            <h2 id="ps-bigtop2bottom" class="section-title">上に大1枚、下に2枚を横並び</h2>
           </div>
-          <div class="prose"><p>均等な9分割。カメラが多く、全部を同じ大きさで見たいときに向きます。</p></div>
+          <div class="prose"><p>上2/3を主映像、下1/3を左右に分割。下段をコメンタリーや資料の確認に使う形です。</p></div>
           <div class="wiki-preset">
-            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:33.333%;height:33.333%">1</span><span style="left:33.333%;top:0%;width:33.333%;height:33.333%">2</span><span style="left:66.667%;top:0%;width:33.333%;height:33.333%">3</span><span style="left:0%;top:33.333%;width:33.333%;height:33.333%">4</span><span style="left:33.333%;top:33.333%;width:33.333%;height:33.333%">5</span><span style="left:66.667%;top:33.333%;width:33.333%;height:33.333%">6</span><span style="left:0%;top:66.667%;width:33.333%;height:33.333%">7</span><span style="left:33.333%;top:66.667%;width:33.333%;height:33.333%">8</span><span style="left:66.667%;top:66.667%;width:33.333%;height:33.333%">9</span></div><figcaption>9枚</figcaption></figure>
-            <div class="table-wrap"><table class="data-table"><caption class="sr-only">9枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>640 × 360</td><td>-0.667</td><td>0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">2</th><td>640 × 0</td><td>640 × 360</td><td>0</td><td>0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">3</th><td>1280 × 0</td><td>640 × 360</td><td>0.667</td><td>0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">4</th><td>0 × 360</td><td>640 × 360</td><td>-0.667</td><td>0</td><td>0.333 × 0.333</td></tr><tr><th scope="row">5</th><td>640 × 360</td><td>640 × 360</td><td>0</td><td>0</td><td>0.333 × 0.333</td></tr><tr><th scope="row">6</th><td>1280 × 360</td><td>640 × 360</td><td>0.667</td><td>0</td><td>0.333 × 0.333</td></tr><tr><th scope="row">7</th><td>0 × 720</td><td>640 × 360</td><td>-0.667</td><td>-0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">8</th><td>640 × 720</td><td>640 × 360</td><td>0</td><td>-0.667</td><td>0.333 × 0.333</td></tr><tr><th scope="row">9</th><td>1280 × 720</td><td>640 × 360</td><td>0.667</td><td>-0.667</td><td>0.333 × 0.333</td></tr></tbody></table></div>
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:100%;height:66.667%">1</span><span style="left:0%;top:66.667%;width:50%;height:33.333%">2</span><span style="left:50%;top:66.667%;width:50%;height:33.333%">3</span></div><figcaption>3枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">3枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1920 × 720</td><td>0</td><td>0.333</td><td>1 × 0.667</td></tr><tr><th scope="row">2</th><td>0 × 720</td><td>960 × 360</td><td>-0.5</td><td>-0.667</td><td>0.5 × 0.333</td></tr><tr><th scope="row">3</th><td>960 × 720</td><td>960 × 360</td><td>0.5</td><td>-0.667</td><td>0.5 × 0.333</td></tr></tbody></table></div>
           </div>
         </div>
       </section>
 
-      <section class="section section--tight" aria-labelledby="ps-grid4x4">
+      <section class="section section--tight" aria-labelledby="ps-bigleft4right">
         <div class="shell">
           <div class="section-head">
             <p class="eyebrow">Preset 7</p>
-            <h2 id="ps-grid4x4" class="section-title">4×4: 均等16分割</h2>
+            <h2 id="ps-bigleft4right" class="section-title">左に大1枚、右に4枚の2×2</h2>
           </div>
-          <div class="prose"><p>均等な16分割。タイルが小さいので、モニターは大きく取ってください。</p></div>
+          <div class="prose"><p>左半分を主映像、右半分を4枚のマルチビューに。主映像を大きく見せたまま、4系統の確認も同時にできます。</p></div>
           <div class="wiki-preset">
-            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:25%;height:25%">1</span><span style="left:25%;top:0%;width:25%;height:25%">2</span><span style="left:50%;top:0%;width:25%;height:25%">3</span><span style="left:75%;top:0%;width:25%;height:25%">4</span><span style="left:0%;top:25%;width:25%;height:25%">5</span><span style="left:25%;top:25%;width:25%;height:25%">6</span><span style="left:50%;top:25%;width:25%;height:25%">7</span><span style="left:75%;top:25%;width:25%;height:25%">8</span><span style="left:0%;top:50%;width:25%;height:25%">9</span><span style="left:25%;top:50%;width:25%;height:25%">10</span><span style="left:50%;top:50%;width:25%;height:25%">11</span><span style="left:75%;top:50%;width:25%;height:25%">12</span><span style="left:0%;top:75%;width:25%;height:25%">13</span><span style="left:25%;top:75%;width:25%;height:25%">14</span><span style="left:50%;top:75%;width:25%;height:25%">15</span><span style="left:75%;top:75%;width:25%;height:25%">16</span></div><figcaption>16枚</figcaption></figure>
-            <div class="table-wrap"><table class="data-table"><caption class="sr-only">16枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>480 × 270</td><td>-0.75</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">2</th><td>480 × 0</td><td>480 × 270</td><td>-0.25</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">3</th><td>960 × 0</td><td>480 × 270</td><td>0.25</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">4</th><td>1440 × 0</td><td>480 × 270</td><td>0.75</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">5</th><td>0 × 270</td><td>480 × 270</td><td>-0.75</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">6</th><td>480 × 270</td><td>480 × 270</td><td>-0.25</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">7</th><td>960 × 270</td><td>480 × 270</td><td>0.25</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">8</th><td>1440 × 270</td><td>480 × 270</td><td>0.75</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">9</th><td>0 × 540</td><td>480 × 270</td><td>-0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">10</th><td>480 × 540</td><td>480 × 270</td><td>-0.25</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">11</th><td>960 × 540</td><td>480 × 270</td><td>0.25</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">12</th><td>1440 × 540</td><td>480 × 270</td><td>0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">13</th><td>0 × 810</td><td>480 × 270</td><td>-0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">14</th><td>480 × 810</td><td>480 × 270</td><td>-0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">15</th><td>960 × 810</td><td>480 × 270</td><td>0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">16</th><td>1440 × 810</td><td>480 × 270</td><td>0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr></tbody></table></div>
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:50%;height:100%">1</span><span style="left:50%;top:0%;width:25%;height:50%">2</span><span style="left:75%;top:0%;width:25%;height:50%">3</span><span style="left:50%;top:50%;width:25%;height:50%">4</span><span style="left:75%;top:50%;width:25%;height:50%">5</span></div><figcaption>5枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">5枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>960 × 1080</td><td>-0.5</td><td>0</td><td>0.5 × 1</td></tr><tr><th scope="row">2</th><td>960 × 0</td><td>480 × 540</td><td>0.25</td><td>0.5</td><td>0.25 × 0.5</td></tr><tr><th scope="row">3</th><td>1440 × 0</td><td>480 × 540</td><td>0.75</td><td>0.5</td><td>0.25 × 0.5</td></tr><tr><th scope="row">4</th><td>960 × 540</td><td>480 × 540</td><td>0.25</td><td>-0.5</td><td>0.25 × 0.5</td></tr><tr><th scope="row">5</th><td>1440 × 540</td><td>480 × 540</td><td>0.75</td><td>-0.5</td><td>0.25 × 0.5</td></tr></tbody></table></div>
           </div>
         </div>
       </section>
 
-      <section class="section section--tight" aria-labelledby="ps-variants">
+      <section class="section section--tight" aria-labelledby="ps-centerbig">
         <div class="shell">
           <div class="section-head">
-            <p class="eyebrow">Variants</p>
-            <h2 id="ps-variants" class="section-title">角違いのバリエーション</h2>
-            <p class="section-lede">
-              Quad4とLarge5は、大きな映像を置く角を4方向から選べます。表のPan X / Pan Yの符号を反転させるだけなので、基準の形を1つ入れてから位置を入れ替えるほうが早いです。
-            </p>
+            <p class="eyebrow">Preset 8</p>
+            <h2 id="ps-centerbig" class="section-title">中央を大きく、周囲に12枚</h2>
           </div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <caption class="sr-only">角違いプリセットの対応</caption>
-              <thead>
-                <tr>
-                  <th scope="col">プリセット</th>
-                  <th scope="col">大きな映像の位置</th>
-                  <th scope="col">基準からの変え方</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Quad4TopLeft</td><td>左上</td><td>基準</td></tr>
-                <tr><td>Quad4TopRight</td><td>右上</td><td>Pan Xの符号を反転</td></tr>
-                <tr><td>Quad4BottomLeft</td><td>左下</td><td>Pan Yの符号を反転</td></tr>
-                <tr><td>Quad4BottomRight</td><td>右下</td><td>Pan XとPan Yの両方を反転</td></tr>
-                <tr><td>Large5TopLeft</td><td>左上</td><td>基準</td></tr>
-                <tr><td>Large5TopRight</td><td>右上</td><td>Pan Xの符号を反転</td></tr>
-                <tr><td>Large5BottomLeft</td><td>左下</td><td>Pan Yの符号を反転</td></tr>
-                <tr><td>Large5BottomRight</td><td>右下</td><td>Pan XとPan Yの両方を反転</td></tr>
-              </tbody>
-            </table>
+          <div class="prose"><p>4×4グリッドの中央2×2を1枚に統合し、周囲に12枚を配置します。会場全体を見渡すカメラを中央に置き、個別カメラを外周に並べる使い方ができます。</p></div>
+          <div class="wiki-preset">
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:25%;top:25%;width:50%;height:50%">1</span><span style="left:0%;top:0%;width:25%;height:25%">2</span><span style="left:25%;top:0%;width:25%;height:25%">3</span><span style="left:50%;top:0%;width:25%;height:25%">4</span><span style="left:75%;top:0%;width:25%;height:25%">5</span><span style="left:0%;top:25%;width:25%;height:25%">6</span><span style="left:75%;top:25%;width:25%;height:25%">7</span><span style="left:0%;top:50%;width:25%;height:25%">8</span><span style="left:75%;top:50%;width:25%;height:25%">9</span><span style="left:0%;top:75%;width:25%;height:25%">10</span><span style="left:25%;top:75%;width:25%;height:25%">11</span><span style="left:50%;top:75%;width:25%;height:25%">12</span><span style="left:75%;top:75%;width:25%;height:25%">13</span></div><figcaption>13枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">13枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>480 × 270</td><td>960 × 540</td><td>0</td><td>0</td><td>0.5 × 0.5</td></tr><tr><th scope="row">2</th><td>0 × 0</td><td>480 × 270</td><td>-0.75</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">3</th><td>480 × 0</td><td>480 × 270</td><td>-0.25</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">4</th><td>960 × 0</td><td>480 × 270</td><td>0.25</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">5</th><td>1440 × 0</td><td>480 × 270</td><td>0.75</td><td>0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">6</th><td>0 × 270</td><td>480 × 270</td><td>-0.75</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">7</th><td>1440 × 270</td><td>480 × 270</td><td>0.75</td><td>0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">8</th><td>0 × 540</td><td>480 × 270</td><td>-0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">9</th><td>1440 × 540</td><td>480 × 270</td><td>0.75</td><td>-0.25</td><td>0.25 × 0.25</td></tr><tr><th scope="row">10</th><td>0 × 810</td><td>480 × 270</td><td>-0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">11</th><td>480 × 810</td><td>480 × 270</td><td>-0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">12</th><td>960 × 810</td><td>480 × 270</td><td>0.25</td><td>-0.75</td><td>0.25 × 0.25</td></tr><tr><th scope="row">13</th><td>1440 × 810</td><td>480 × 270</td><td>0.75</td><td>-0.75</td><td>0.25 × 0.25</td></tr></tbody></table></div>
           </div>
+        </div>
+      </section>
 
-          <div class="prose mt-8">
-            <p>
-              PreviewProgram8も同じ考え方で、下段のグリッドを上に回したPreviewProgram8Bottomがあります。本番・プレビューを下に置きたい現場ではこちらを使ってください。
-            </p>
+      <section class="section section--tight" aria-labelledby="ps-sidebar6">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Preset 9</p>
+            <h2 id="ps-sidebar6" class="section-title">左に大1枚、右に6枚の帯</h2>
+          </div>
+          <div class="prose"><p>左3/4を主映像、右1/4に6枚を縦に並べます。帯の1枚は細長くなりますが、多系統を一覧したいときに有効です。</p></div>
+          <div class="wiki-preset">
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:75%;height:100%">1</span><span style="left:75%;top:0%;width:25%;height:16.667%">2</span><span style="left:75%;top:16.667%;width:25%;height:16.667%">3</span><span style="left:75%;top:33.333%;width:25%;height:16.667%">4</span><span style="left:75%;top:50%;width:25%;height:16.667%">5</span><span style="left:75%;top:66.667%;width:25%;height:16.667%">6</span><span style="left:75%;top:83.333%;width:25%;height:16.667%">7</span></div><figcaption>7枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">7枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1440 × 1080</td><td>-0.25</td><td>0</td><td>0.75 × 1</td></tr><tr><th scope="row">2</th><td>1440 × 0</td><td>480 × 180</td><td>0.75</td><td>0.833</td><td>0.25 × 0.167</td></tr><tr><th scope="row">3</th><td>1440 × 180</td><td>480 × 180</td><td>0.75</td><td>0.5</td><td>0.25 × 0.167</td></tr><tr><th scope="row">4</th><td>1440 × 360</td><td>480 × 180</td><td>0.75</td><td>0.167</td><td>0.25 × 0.167</td></tr><tr><th scope="row">5</th><td>1440 × 540</td><td>480 × 180</td><td>0.75</td><td>-0.167</td><td>0.25 × 0.167</td></tr><tr><th scope="row">6</th><td>1440 × 720</td><td>480 × 180</td><td>0.75</td><td>-0.5</td><td>0.25 × 0.167</td></tr><tr><th scope="row">7</th><td>1440 × 900</td><td>480 × 180</td><td>0.75</td><td>-0.833</td><td>0.25 × 0.167</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="ps-pipdouble">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Preset 10</p>
+            <h2 id="ps-pipdouble" class="section-title">全画面の右下に2枚を重ねる</h2>
+          </div>
+          <div class="prose"><p>vMix標準のPIPは小窓1枚ですが、これを2枚に拡張します。全画面の主映像を保ちながら、次の2系統を右下で確認できます。小窓は重なる前提なので、Multiviewerの枠は外側の1枚だけを見る形になります。</p></div>
+          <div class="wiki-preset">
+            <figure class="wiki-mv"><div class="wiki-mv__stage"><span style="left:0%;top:0%;width:100%;height:100%">1</span><span style="left:72%;top:6%;width:24%;height:27%">2</span><span style="left:72%;top:36%;width:24%;height:27%">3</span></div><figcaption>3枚</figcaption></figure>
+            <div class="table-wrap"><table class="data-table"><caption class="sr-only">3枚のレイヤー座標</caption><thead><tr><th scope="col">レイヤー</th><th scope="col">X × Y</th><th scope="col">幅 × 高さ</th><th scope="col">Pan X</th><th scope="col">Pan Y</th><th scope="col">Zoom X × Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>0 × 0</td><td>1920 × 1080</td><td>0</td><td>0</td><td>1 × 1</td></tr><tr><th scope="row">2</th><td>1382.4 × 64.8</td><td>460.8 × 291.6</td><td>0.68</td><td>0.61</td><td>0.24 × 0.27</td></tr><tr><th scope="row">3</th><td>1382.4 × 388.8</td><td>460.8 × 291.6</td><td>0.68</td><td>0.01</td><td>0.24 × 0.27</td></tr></tbody></table></div>
           </div>
         </div>
       </section>
@@ -271,11 +309,35 @@
           <div class="prose">
             <ul>
               <li>数値は1920×1080の出力を前提にしています。1280×720で運用する場合は、X / Y / 幅 / 高さを3分の2に読み替えてください。PanとZoomは比率なのでそのまま使えます。</li>
-              <li>レイヤーは番号が大きいほど手前に描かれます。映像が重なって見えるときは、レイヤーの順番を確認してください。</li>
-              <li>vMixのLayersタブにあるレイアウトプリセット（サムネイル）と併用できます。大枠をプリセットで作り、細かい位置をこの表の数値で詰める使い方が早いです。</li>
-              <li>分割の考え方は、同じ開発元の<a href="https://github.com/MikanseiLaboratory/eiviz" target="_blank" rel="noopener noreferrer">eiviz</a>のマルチビューテンプレートに合わせています。eiviz側でテンプレートが増えたら、この表も追従させてください。</li>
+              <li>斜めに割る形（対角線の分割）は、レイヤーのPan / Zoomでは作れません。マスクを使うか、あらかじめ切った素材を用意してください。</li>
+              <li>PIPダブルのように小窓が重なる形では、Multiviewerの枠も重なります。枠を出したくないレイヤーは、枠を描くブラウザ入力より手前に置いてください。</li>
+              <li>vMixのLayersタブにある標準プリセットと併用できます。大枠を標準プリセットで作り、比率をこの表の数値で詰める使い方が早いです。</li>
+              <li>分割の考え方は、同じ開発元の<a href="https://github.com/MikanseiLaboratory/eiviz" target="_blank" rel="noopener noreferrer">eiviz</a>のマルチビューテンプレートを参考にしています。eiviz側でテンプレートが増えたら、この表も追従させてください。</li>
             </ul>
             <p class="article-meta mt-8">最終更新: 2026年12月10日</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="ps-next">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Next</p>
+            <h2 id="ps-next" class="section-title">次に読む</h2>
+          </div>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <a class="card card--link card--pad" href="/wiki/multiview.html">
+              <h3 class="card-title">Multiviewer の使い方</h3>
+              <p class="card-text">枠・入力名・メーターを重ねるまでの手順。</p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/automation.html">
+              <h3 class="card-title">Stream Deck から操作する</h3>
+              <p class="card-text">プラグインを推奨しつつ、代替手段との使い分け。</p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/">
+              <h3 class="card-title">Wiki ホーム</h3>
+              <p class="card-text">用語と、全体の読み方。</p>
+            </a>
           </div>
         </div>
       </section>
