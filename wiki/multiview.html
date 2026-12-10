@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="fresh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Multiviewer の使い方 — vmix-utility | 未完成成果物研究所</title>
+    <meta
+      name="description"
+      content="vmix-utilityのMultiviewerで、vMixのマルチビューに本番・プレビューの枠、入力名、音声メーターを重ねる手順。Blank入力のレイヤー構成からWeb Browser入力の追加までを画面順に説明します。"
+    />
+    <link rel="canonical" href="https://mikansei.dev/wiki/multiview.html" />
+    <meta property="og:title" content="Multiviewer の使い方 — vmix-utility" />
+    <meta
+      property="og:description"
+      content="vMixのマルチビューに本番・プレビューの枠と入力名、音声メーターを重ねる手順。レイヤー構成からWeb Browser入力の追加まで。"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mikansei.dev/wiki/multiview.html" />
+    <meta property="og:site_name" content="未完成成果物研究所" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://mikansei.dev/images/wiki/multiview-output.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multiviewer の使い方 — vmix-utility" />
+    <meta
+      name="twitter:description"
+      content="vMixのマルチビューに本番・プレビューの枠と入力名、音声メーターを重ねる手順。"
+    />
+    <meta name="twitter:image" content="https://mikansei.dev/images/wiki/multiview-output.png" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="alternate" type="application/rss+xml" title="未完成成果物研究所 ニュース" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <link rel="stylesheet" href="/src/wiki.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Multiviewer の使い方",
+            "description": "vmix-utilityのMultiviewerで、vMixのマルチビューに本番・プレビューの枠、入力名、音声メーターを重ねる手順。",
+            "url": "https://mikansei.dev/wiki/multiview.html",
+            "inLanguage": "ja",
+            "dateModified": "2026-12-10",
+            "author": { "@type": "Organization", "name": "未完成成果物研究所", "url": "https://mikansei.dev/" },
+            "about": { "@type": "SoftwareApplication", "name": "vmix-utility" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://mikansei.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "vmix-utility", "item": "https://mikansei.dev/products/vmix-utility.html" },
+              { "@type": "ListItem", "position": 3, "name": "Multiviewer の使い方", "item": "https://mikansei.dev/wiki/multiview.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="theme-fresh">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+      >メインコンテンツへスキップ</a
+    >
+
+    <site-header data-current="products"></site-header>
+
+    <main id="main" class="page-main">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <a href="/products/vmix-utility.html">vmix-utility</a>
+          <span aria-hidden="true">/</span>
+          <a href="/wiki/">Wiki</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Multiviewer</span>
+        </nav>
+      </div>
+
+      <section class="section section--tight" aria-labelledby="mv-heading">
+        <div class="shell">
+          <p class="eyebrow">Multiviewer</p>
+          <h1 id="mv-heading" class="display display--page mt-4">
+            vMixのマルチビューに、<br class="hidden md:block" />本番とプレビューの枠を重ねる
+          </h1>
+          <p class="lede">
+            vmix-utilityのMultiviewerは、vMixのマルチビューに「いま本番に出ている入力」「次に出る入力」を色枠で示し、入力名と音声メーターを添えるブラウザページです。vMixのWeb Browser入力として読み込むので、vMix本体のマルチビュー設定は変えずに、現場で見るモニターだけを読みやすくできます。
+          </p>
+
+          <div class="callout mt-8">
+            <p>
+              はじめて使う場合は「準備」から「完成まで」までを順に読めば、その日のうちに動きます。画面に何が描かれるか、URLの書き方、うまくいかないときの切り分けは後半の参照用です。必要な章だけ拾い読みしてください。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-overview">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Overview</p>
+            <h2 id="mv-overview" class="section-title">vMix側で組み、最後の1枠にブラウザを差す</h2>
+            <p class="section-lede">
+              考え方はシンプルです。vMixのBlank入力にレイヤーで映像を並べ、そのレイヤー構成をvmix-utilityのページが読み取って枠を描きます。枠を描くページはレイヤーの一番手前に置く必要があるため、最後のレイヤーを1つ空けておきます。
+            </p>
+          </div>
+
+          <ol class="wiki-steps">
+            <li>
+              <h3>Blank入力のLayersでマルチビューのレイアウトを組む</h3>
+              <p>並べたい入力をレイヤーに割り当て、レイアウトプリセットか手動で位置を決めます。</p>
+            </li>
+            <li>
+              <h3>最後のレイヤーを空けておく</h3>
+              <p>ここにブラウザ入力を差します。空けておかないと、枠が映像の下に潜って見えません。</p>
+            </li>
+            <li>
+              <h3>そのInput番号を指定したMultiviewerのURLをコピーし、vMixにWeb Browser入力として追加する</h3>
+              <p>URLはvmix-utilityのMultiviewページが作ります。</p>
+            </li>
+            <li>
+              <h3>最後のレイヤーにBrowser入力を差す</h3>
+              <p>URLを貼って作った入力を、空けておいたレイヤーに割り当てれば完成です。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-setup">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Setup</p>
+            <h2 id="mv-setup" class="section-title">準備: 設定でHTTPサーバーを有効にする</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              Multiviewerはvmix-utilityが配信するWebページです。アプリ内のHTTPサーバーが止まっていると、URLを開いても何も表示されません。先に有効にしておきます。
+            </p>
+            <p>
+              設定を開き、「HTTPサーバー」の「HTTPサーバーを使う」をオンにします。ポートは既定の8089のままで構いません。NICは、vMixと同じPCだけで使うなら「このPC (127.0.0.1)」、別PCから読むならLAN側のアドレスを選び、「設定を適用」を押します。
+            </p>
+          </div>
+
+          <figure class="wiki-shot">
+            <img
+              src="/images/wiki/multiview-utility-settings.png"
+              alt="vmix-utilityの設定画面。HTTPサーバーを使うがオン、ポート8089、NICはこのPC(127.0.0.1)。"
+              width="1200"
+              height="466"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              設定 → HTTPサーバー。「ポート 8089 で公開中」と出ていれば配信できています。認証はないので、信頼できるネットワークの外には出さないでください。
+            </figcaption>
+          </figure>
+
+          <div class="callout">
+            <p>
+              サーバーがオフのままだと <code>/multiview</code> は配信されず、URLを開いても404になります。MultiviewerのURLをコピーしても何も表示されないときは、まずこのスイッチを確認してください。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-step1">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Step 1</p>
+            <h2 id="mv-step1" class="section-title">Blank入力のLayersでレイアウトを組む</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              土台にするのはBlank入力（背景が透明なColour入力）です。vMixの「Add Input」からBlankを追加するか、vmix-utilityの「Blank作成」でまとめて作れます。この入力のレイヤーに入力を並べたものが、そのままマルチビューの1枚になります。
+            </p>
+            <p>
+              Blank入力の設定を開き、「Layers」タブでレイヤー1から順に並べたい入力を割り当てます。4分割ならレイヤー1〜4にそれぞれの入力を入れ、右上のレイアウトプリセットから2×2のものを選ぶと位置が揃います。細かく詰めたい場合は、レイヤーごとの「Edit」でPan / Zoomを数値で入れられます。分割の組み合わせと入力する数値は<a href="/wiki/presets.html">マルチビュープリセット</a>にまとめてあります。
+            </p>
+          </div>
+
+          <figure class="wiki-shot">
+            <img
+              src="/images/wiki/multiview-layers.png"
+              alt="vMixの入力設定Layersタブ。レイヤー1〜4にCAM 1〜CAM 4、レイヤー5にBrowser入力を割り当てた状態。"
+              width="1120"
+              height="780"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Layersタブ。レイヤー1〜4が映像、レイヤー5がvmix-utilityのブラウザ入力です。下のプレビューが実際の並びになります。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-step2">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Step 2</p>
+            <h2 id="mv-step2" class="section-title">最後のレイヤーは空けたままにする</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              枠を描くブラウザ入力は、映像より手前に来ないと見えません。レイヤーは番号が大きいほど手前に描かれるので、並べ終わった次のレイヤー（4分割ならレイヤー5）を空けておきます。この1枠が、あとでブラウザ入力を差す場所になります。
+            </p>
+            <p>
+              あわせて、このBlank入力の番号を控えておきます。vMixの入力一覧でタイルの左上に出ている数字（例: <code>5</code>）です。名前でも探せますが、番号のほうが確実です。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-step3">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Step 3</p>
+            <h2 id="mv-step3" class="section-title">URLをコピーしてWeb Browser入力として追加する</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              vmix-utilityの「Multiview」を開き、接続先のvMixと、手順1で組んだ入力（例: 5: Multiview Wall）を選びます。表示されたMultiview URLの「コピー」を押すとクリップボードに入ります。
+            </p>
+          </div>
+
+          <figure class="wiki-shot">
+            <img
+              src="/images/wiki/multiview-utility-page.png"
+              alt="vmix-utilityのMultiviewページ。vMixと入力の選択、Multiview URL、開く／コピーのボタン。"
+              width="1200"
+              height="160"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              入力にBlankを選ぶと、URLの<code>input=</code>にその入力のキー（GUID）が入ります。番号で指定したい場合は<code>&amp;input=5</code>のように書き換えても動きます。
+            </figcaption>
+          </figure>
+
+          <div class="prose">
+            <p>コピーされるURLは次の形です。ホスト部分は設定したNICによって変わります。</p>
+            <pre><code>http://127.0.0.1:8089/multiview?host=127.0.0.1&amp;input=5</code></pre>
+            <p>
+              <code>host=</code>はvMix本体のアドレス、<code>input=</code>は先ほど控えた入力番号です。vMixが別PCにある構成なら<code>host=192.168.3.10</code>のようにそのIPを入れます。
+            </p>
+            <p>
+              次にvMix側で「Add Input」から「Web Browser」を選び、URLに貼り付けます。WidthとHeightは1920×1080にしておくと、レイヤーに全画面で置いたときに位置がずれません。「Disable GPU Acceleration」は通常オフのままで構いません。
+            </p>
+          </div>
+
+          <figure class="wiki-shot">
+            <img
+              src="/images/wiki/multiview-browser-input.png"
+              alt="vMixのWeb Browser入力の追加画面。URLにMultiviewerのURL、Width 1920、Height 1080。"
+              width="890"
+              height="620"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Web Browser入力。ページは透過背景で描かれるため、下のレイヤーの映像はそのまま見えます。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-step4">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Step 4</p>
+            <h2 id="mv-step4" class="section-title">最後のレイヤーにBrowser入力を差す</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              もう一度Blank入力のLayersタブを開き、空けておいたレイヤー（4分割ならレイヤー5）に追加したBrowser入力を選びます。位置は全画面のまま、リセットで構いません。ここまでで枠が映像の上に重なります。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-result">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Result</p>
+            <h2 id="mv-result" class="section-title">完成まで: 枠・入力名・メーターが重なる</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              Blank入力を本番に出すと、各映像の上に本番・プレビューの枠が付き、左下に入力名、右下に音声メーターが出ます。マルチビューの切り替えはvMix側で行うので、このページ自体を操作する必要はありません。
+            </p>
+          </div>
+
+          <figure class="wiki-shot">
+            <img
+              src="/images/wiki/multiview-output.png"
+              alt="完成したマルチビュー。4分割の各セルに枠が付き、左下にCAM 1〜CAM 4の入力名、右下にメーターが表示されている。"
+              width="900"
+              height="506"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>完成例。枠の内側はすべて透過で、下のレイヤーの映像がそのまま見えています。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-drawn">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Reference</p>
+            <h2 id="mv-drawn" class="section-title">画面に描かれるもの</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              枠の色はvMixの本番・プレビューに対応します。どのセルが本番かを色だけで判断できるので、モニターを凝視する必要がなくなります。
+            </p>
+          </div>
+
+          <ul class="wiki-legend">
+            <li><span class="pgm"></span>本番（PGM）— 赤枠とPGMバッジ</li>
+            <li><span></span>プレビュー（PVW）— 緑枠</li>
+            <li><span class="idle"></span>待機 — 色なしの細い枠</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Multiviewerが画面に描く要素</caption>
+              <thead>
+                <tr>
+                  <th scope="col">要素</th>
+                  <th scope="col">内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>枠</td><td>本番は赤、プレビューは緑、それ以外は暗い色。太さも本番だけ太くなります。</td></tr>
+                <tr><td>入力名</td><td>セルの左下。vMixの入力名がそのまま出ます。</td></tr>
+                <tr><td>音声メーター</td><td>セルの右下。音が出ている入力だけ表示されます。ミュート中は減衰表示になります。</td></tr>
+                <tr><td>ステータスバー</td><td>画面下端。vMixのバージョン、録画・配信・外部出力の状態、時計。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p>
+              ページ内で<code>M</code>キーを押すとメーター、<code>T</code>で入力名、<code>H</code>でステータスバーの表示を切り替えられます。本番中に一時的に消したいときはこの3つだけ覚えておけば足ります。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-params">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Reference</p>
+            <h2 id="mv-params" class="section-title">URLのパラメータ</h2>
+            <p class="section-lede">URLに付ける値で、表示する内容を変えられます。コピーしたURLの末尾に足すだけで効きます。</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">MultiviewerのURLパラメータ</caption>
+              <thead>
+                <tr>
+                  <th scope="col">パラメータ</th>
+                  <th scope="col">意味</th>
+                  <th scope="col">既定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>host</code></td><td>vMix本体のアドレス。別PCのvMixを見るときに指定します。</td><td>このPC</td></tr>
+                <tr><td><code>input</code></td><td>レイヤーを読む入力。番号でもGUIDでも通ります。</td><td>Mix / Multiviewを自動選択</td></tr>
+                <tr><td><code>meters=0</code></td><td>音声メーターを出さない。</td><td>表示</td></tr>
+                <tr><td><code>titles=0</code></td><td>入力名を出さない。</td><td>表示</td></tr>
+                <tr><td><code>status=0</code></td><td>下端のステータスバーを出さない。</td><td>表示</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p>たとえば入力名とメーターを消して枠だけにしたい場合は、次のようにします。</p>
+            <pre><code>http://127.0.0.1:8089/multiview?host=127.0.0.1&amp;input=5&amp;titles=0&amp;meters=0</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-trouble">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Troubleshooting</p>
+            <h2 id="mv-trouble" class="section-title">うまくいかないとき</h2>
+          </div>
+
+          <div class="prose">
+            <h3>ページが真っ暗で枠が出ない → 入力番号とレイヤーを確認する</h3>
+            <p>
+              まずURLの<code>input=</code>が、レイヤーを組んだBlank入力の番号を指しているか確認します。番号を間違えていると「Input 5 was not found」、レイヤーが空だと「has no layers」という案内が画面中央に出ます。案内が出ていないのに真っ暗な場合は、vMixへの接続そのものが切れています。
+            </p>
+
+            <h3>枠は出るが映像とズレる → レイヤーの位置とサイズを揃える</h3>
+            <p>
+              枠はvMixが持っているレイヤーの位置情報をそのまま使います。映像だけを動かしたように見えるときは、レイヤーのPan / ZoomとWidth / Heightが想定どおりか、Layersタブで確認してください。レイアウトプリセットを押したあとに個別のレイヤーだけ動かすと、その1枚だけズレます。
+            </p>
+
+            <h3>そもそもURLが開けない → サーバーと到達経路を疑う</h3>
+            <p>
+              ブラウザでURLを直接開いて、白い画面でもいいので何か表示されるか確かめます。開けない場合は、HTTPサーバーがオフ、ポートが違う、NICが127.0.0.1なのに別PCから開いている、Windowsファイアウォールで塞がれている、のいずれかです。同じPCでvMixとvmix-utilityを動かしているなら、NICを「このPC (127.0.0.1)」にして127.0.0.1のURLを使うのが一番確実です。
+            </p>
+
+            <h3>重い・コマ落ちする → 解像度と入力を絞る</h3>
+            <p>
+              ブラウザ入力は1920×1080で毎秒描き直すため、vMixの負荷はゼロではありません。4分割で足りるなら1280×720に落とす、メーターを<code>meters=0</code>で切る、ステータスバーを<code>status=0</code>で切る、の順で軽くなります。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-notes">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Notes</p>
+            <h2 id="mv-notes" class="section-title">運用の注意</h2>
+          </div>
+
+          <div class="prose">
+            <ul>
+              <li>このページには認証がありません。URLを知っていれば誰でも開けるので、信頼できるネットワークの中だけで使ってください。</li>
+              <li>vMixとvmix-utilityが同じPCなら、NICを127.0.0.1にしておくと外部から届きません。</li>
+              <li>vMixのプリセットに保存しても、レイヤーの位置がそのまま復元されるかは構成によって差があります（未確認）。プリセットを開き直したら、Layersタブと枠の位置を一度確認してください。</li>
+              <li>確認した組み合わせはvMix 30.0.0.25 Proとvmix-utility 2.5.0です。どちらもバージョンが上がると画面の名称が変わることがあります。</li>
+            </ul>
+            <p class="article-meta mt-8">最終更新: 2026年12月10日</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="mv-next">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Next</p>
+            <h2 id="mv-next" class="section-title">次に読む</h2>
+          </div>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <a class="card card--link card--pad" href="/wiki/presets.html">
+              <h3 class="card-title">マルチビュープリセット</h3>
+              <p class="card-text">2×2、3×3、本番＋プレビュー＋8分割などの座標表。</p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/automation.html">
+              <h3 class="card-title">Stream Deck から操作する</h3>
+              <p class="card-text">プラグインを推奨しつつ、Websiteアクションとの使い分けを整理。</p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/">
+              <h3 class="card-title">Wiki ホーム</h3>
+              <p class="card-text">用語と、全体の読み方。</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="fresh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Stream Deck から操作する — vmix-utility | 未完成成果物研究所</title>
+    <meta
+      name="description"
+      content="vmix-utilityの機能をStream Deckから呼ぶ方法。推奨はvMix Remote for Stream Deckプラグインで、代替としてWebsiteアクションとAdvanced HTTPプラグインの使い分けを整理します。"
+    />
+    <link rel="canonical" href="https://mikansei.dev/wiki/automation.html" />
+    <meta property="og:title" content="Stream Deck から操作する — vmix-utility" />
+    <meta
+      property="og:description"
+      content="専用プラグインを推奨しつつ、WebsiteアクションとAdvanced HTTPプラグインとの使い分けを整理。"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mikansei.dev/wiki/automation.html" />
+    <meta property="og:site_name" content="未完成成果物研究所" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://mikansei.dev/images/streamdeck-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stream Deck から操作する — vmix-utility" />
+    <meta
+      name="twitter:description"
+      content="専用プラグインを推奨しつつ、WebsiteアクションとAdvanced HTTPプラグインとの使い分けを整理。"
+    />
+    <meta name="twitter:image" content="https://mikansei.dev/images/streamdeck-hero.jpg" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="alternate" type="application/rss+xml" title="未完成成果物研究所 ニュース" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <link rel="stylesheet" href="/src/wiki.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Stream Deck から操作する",
+            "description": "vmix-utilityの機能をStream Deckから呼ぶ方法と、プラグイン・Websiteアクション・Advanced HTTPプラグインの使い分け。",
+            "url": "https://mikansei.dev/wiki/automation.html",
+            "inLanguage": "ja",
+            "dateModified": "2026-12-10",
+            "author": { "@type": "Organization", "name": "未完成成果物研究所", "url": "https://mikansei.dev/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://mikansei.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "vmix-utility", "item": "https://mikansei.dev/products/vmix-utility.html" },
+              { "@type": "ListItem", "position": 3, "name": "Stream Deck 連携", "item": "https://mikansei.dev/wiki/automation.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="theme-fresh">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+      >メインコンテンツへスキップ</a
+    >
+
+    <site-header data-current="products"></site-header>
+
+    <main id="main" class="page-main">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <a href="/products/vmix-utility.html">vmix-utility</a>
+          <span aria-hidden="true">/</span>
+          <a href="/wiki/">Wiki</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Stream Deck 連携</span>
+        </nav>
+      </div>
+
+      <section class="section section--tight" aria-labelledby="sd-heading">
+        <div class="shell">
+          <p class="eyebrow">Automation</p>
+          <h1 id="sd-heading" class="display display--page mt-4">
+            Stream Deckから操作するなら、<br class="hidden md:block" />専用プラグインが最も確実
+          </h1>
+          <p class="lede">
+            Shortcut URLの生成、Blank入力の一括作成、入力の切り替えといった操作は、Stream Deckの「Website」アクションやAdvanced HTTPプラグインからも実行できます。ただし毎回Shortcutを組む手間と、押した結果が返らない不便さを考えると、専用プラグインを使うほうが現場では速く、事故が少なくなります。
+          </p>
+          <div class="callout mt-8">
+            <p>
+              vMixをStream Deckから操作する目的なら<a href="https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix" target="_blank" rel="noopener noreferrer">vMix Remote for Stream Deck</a>を入れてください。WebsiteアクションとAdvanced HTTPプラグインは、プラグインで用意されていない独自のURLを叩きたいときの補助として使います。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-plugin">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Recommended</p>
+            <h2 id="sd-plugin" class="section-title">推奨: vMix Remote for Stream Deck</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              vMixの入力とミックスを一覧から選んでキーに割り当てるプラグインです。ShortcutをvMix側に登録する必要がなく、キーの表示もvMixの状態に追従します。複数のvMixを登録して切り替えられるので、本番系と予備系を行き来する構成でも設定を作り直さずに済みます。
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">プラグインの動作要件</caption>
+              <thead>
+                <tr>
+                  <th scope="col">項目</th>
+                  <th scope="col">要件</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>配布</td>
+                  <td>
+                    <a href="https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+                    の<code>.streamDeckPlugin</code>をダブルクリックでインストール（Marketplaceは申請中）
+                  </td>
+                </tr>
+                <tr><td>Stream Deck</td><td>7.1以降</td></tr>
+                <tr><td>vMix</td><td>22以降。設定 → Web Controller → TCP APIを有効化（ポート8099）</td></tr>
+                <tr><td>OS</td><td>Windows 10 / 11（64bit）、macOS 13 Ventura以降</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-8">
+            <p>
+              インストール後、最初のキーを置くときに<code>127.0.0.1:8099</code>が候補として出ます。別PCのvMixを操作する場合はIPアドレスで追加してください。接続できないときは、キーの表示がConnectingのままになります。理由はインスタンスのカードに出るほか、<code>%APPDATA%\Elgato\StreamDeck\logs\dev.mikanseilaboratory.vmix.log</code>にも追記されます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-website">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Alternative 1</p>
+            <h2 id="sd-website" class="section-title">WebsiteアクションにShortcut URLを貼る</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              Stream Deck標準の「Website」アクションは、指定したURLを既定のブラウザで開きます。vMixのショートカットURLをここに貼れば、プラグインを入れずに1アクションだけ動かせます。URLはvmix-utilityのShortcut Generatorで組み立てられます。
+            </p>
+            <p>
+              向いているのは、決まった1つの動作を1つのキーに割り当てるだけの使い方です。カット、特定入力への切り替え、録画の開始など、押したときにURLを1回叩けば済む操作はこれで足ります。Multiviewerのように、URLを開くだけで成立する機能はWebsiteアクションとの相性がいい例です。
+            </p>
+            <p>
+              ただし次の3点は割り切ってください。押した結果（成功したか、いま本番か）はキーに返りません。長押しやダブルクリックの割り当てはできません。そしてURLを開くのはStream Deckが動いているPCのブラウザなので、vMixが別PCにある場合はそのPCから届くアドレスをURLに入れる必要があります。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-http">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Alternative 2</p>
+            <h2 id="sd-http" class="section-title">Advanced HTTPプラグインでvMix APIを直接叩く</h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              HTTPリクエストを送るタイプのStream Deckプラグイン（Advanced HTTPなど）を使えば、vMixのHTTP APIを直接呼べます。vMixのAPIは<code>http://&lt;vMixのIP&gt;:8088/api/?Function=...</code>の形なので、Shortcutの種類をそのままURLに置き換えられます。
+            </p>
+            <pre><code>http://192.168.3.10:8088/api/?Function=Cut
+http://192.168.3.10:8088/api/?Function=OverlayInput1&amp;Input=3
+http://192.168.3.10:8088/api/?Function=StartRecording</code></pre>
+            <p>
+              Shortcut Generatorで目的のURLを作り、そのままプラグインのURL欄に貼るのが早いです。1つのキーで複数のリクエストを順に投げたい場合や、既存のShortcutをそのまま流用したい場合に向いています。反面、状態の取得は自分で組む必要があり、vMixのAPI仕様を把握していないと設定を読み解けません。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-choose">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Choose</p>
+            <h2 id="sd-choose" class="section-title">どれを使うか</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">用途別の選び方</caption>
+              <thead>
+                <tr>
+                  <th scope="col">やりたいこと</th>
+                  <th scope="col">選ぶもの</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>入力の切り替え、録画・配信の開始停止をキーに置きたい</td><td>プラグイン</td></tr>
+                <tr><td>いま本番に出ている入力をキーの表示で確認したい</td><td>プラグイン</td></tr>
+                <tr><td>本番系と予備系のvMixを切り替えて操作したい</td><td>プラグイン</td></tr>
+                <tr><td>1つのキーで決まったURLを開くだけでいい</td><td>Websiteアクション</td></tr>
+                <tr><td>プラグインにないAPIを叩きたい、リクエストを複数まとめたい</td><td>Advanced HTTPプラグイン</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-ports">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Reference</p>
+            <h2 id="sd-ports" class="section-title">ポートの整理</h2>
+            <p class="section-lede">設定を触っていると、どのポートが何のためのものか分からなくなりがちなので、表にまとめます。</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">vMixとvmix-utilityが使うポート</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ポート</th>
+                  <th scope="col">用途</th>
+                  <th scope="col">どこで有効にするか</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>8088</td><td>vMixのHTTP API（Shortcutの実行、状態取得）</td><td>vMixの設定 → Web Controller</td></tr>
+                <tr><td>8099</td><td>vMixのTCP API（Stream Deckプラグインが使用）</td><td>vMixの設定 → Web Controller</td></tr>
+                <tr><td>8089</td><td>vmix-utilityのHTTPサーバー（Multiviewerの配信）</td><td>vmix-utilityの設定 → HTTPサーバー</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose mt-8">
+            <p>
+              Multiviewerのページ配信と、Blank入力の一括作成はvmix-utility本体の機能です。Stream DeckからURLを開くことはできても、ページを配信するHTTPサーバーはアプリが動いていないと立ち上がりません。イベント中はvmix-utilityを常駐させ、Stream Deck側からはそのURLを参照する形にしてください。
+            </p>
+          </div>
+
+          <div class="callout mt-8">
+            <p>
+              いずれのAPIも認証を持ちません。同じネットワークにいる誰でも操作できる状態になるため、イベント会場のネットワークのように不特定の端末がつながる環境では、操作系のポートを外部に出さないでください。
+            </p>
+          </div>
+
+          <p class="article-meta mt-8">最終更新: 2026年12月10日</p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="sd-next">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Next</p>
+            <h2 id="sd-next" class="section-title">次に読む</h2>
+          </div>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <a class="card card--link card--pad" href="/wiki/multiview.html">
+              <h3 class="card-title">Multiviewer の使い方</h3>
+              <p class="card-text">枠・入力名・メーターを重ねるまでの手順。</p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/presets.html">
+              <h3 class="card-title">マルチビュープリセット</h3>
+              <p class="card-text">分割ごとのレイヤー座標の一覧。</p>
+            </a>
+            <a class="card card--link card--pad" href="https://github.com/MikanseiLaboratory/streamdeck-studiocoast-vmix" target="_blank" rel="noopener noreferrer">
+              <h3 class="card-title">プラグインのリポジトリ</h3>
+              <p class="card-text">Issueとリリースはこちら。</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </body>
+</html>

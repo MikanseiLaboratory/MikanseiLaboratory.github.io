@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="fresh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>vmix-utility の使い方 — Wiki | 未完成成果物研究所</title>
+    <meta
+      name="description"
+      content="vmix-utilityの使い方をまとめたWikiです。質問の多いMultiviewerのセットアップを中心に、マルチビューのレイアウトプリセットと、Stream Deckなど外部ツールからの操作方法を掲載しています。"
+    />
+    <link rel="canonical" href="https://mikansei.dev/wiki/" />
+    <meta property="og:title" content="vmix-utility の使い方 — Wiki" />
+    <meta
+      property="og:description"
+      content="Multiviewerのセットアップ、マルチビュープリセット、Stream Deckからの操作。vmix-utilityの手順書。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mikansei.dev/wiki/" />
+    <meta property="og:site_name" content="未完成成果物研究所" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://mikansei.dev/images/wiki/multiview-output.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="vmix-utility の使い方 — Wiki" />
+    <meta
+      name="twitter:description"
+      content="Multiviewerのセットアップ、マルチビュープリセット、Stream Deckからの操作。"
+    />
+    <meta name="twitter:image" content="https://mikansei.dev/images/wiki/multiview-output.png" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="alternate" type="application/rss+xml" title="未完成成果物研究所 ニュース" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <link rel="stylesheet" href="/src/wiki.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "vmix-utility の使い方",
+            "description": "vmix-utilityの手順書。Multiviewer、マルチビュープリセット、Stream Deck連携。",
+            "url": "https://mikansei.dev/wiki/",
+            "inLanguage": "ja",
+            "dateModified": "2026-12-10",
+            "author": { "@type": "Organization", "name": "未完成成果物研究所", "url": "https://mikansei.dev/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://mikansei.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "vmix-utility", "item": "https://mikansei.dev/products/vmix-utility.html" },
+              { "@type": "ListItem", "position": 3, "name": "Wiki", "item": "https://mikansei.dev/wiki/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="theme-fresh">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+      >メインコンテンツへスキップ</a
+    >
+
+    <site-header data-current="products"></site-header>
+
+    <main id="main" class="page-main">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <a href="/products/vmix-utility.html">vmix-utility</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Wiki</span>
+        </nav>
+      </div>
+
+      <section class="section section--tight" aria-labelledby="wk-heading">
+        <div class="shell">
+          <p class="eyebrow">Wiki</p>
+          <h1 id="wk-heading" class="display display--page mt-4">vmix-utility の使い方</h1>
+          <p class="lede">
+            vMixの準備と操作を短くするためのデスクトップアプリ、vmix-utilityの手順書です。いまのところ、質問がいちばん多いMultiviewerのセットアップを厚く書いています。ほかの機能は本体の画面だけで完結するか、Stream Deckのプラグインから呼ぶのが基本です。
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="wk-pages">
+        <div class="shell">
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <a class="card card--link card--pad" href="/wiki/multiview.html">
+              <h2 class="card-title">Multiviewer の使い方</h2>
+              <p class="card-text">
+                マルチビューに本番・プレビューの枠、入力名、音声メーターを重ねるまでを、画面の順に説明します。
+              </p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/presets.html">
+              <h2 class="card-title">マルチビュープリセット</h2>
+              <p class="card-text">
+                2×2、3×3、本番＋プレビュー＋8分割などの座標を、vMixのレイヤーにそのまま入れる形で並べています。
+              </p>
+            </a>
+            <a class="card card--link card--pad" href="/wiki/automation.html">
+              <h2 class="card-title">Stream Deck から操作する</h2>
+              <p class="card-text">
+                専用プラグインを推奨しつつ、WebsiteアクションとAdvanced HTTPプラグインの使い分けを整理します。
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="wk-what">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">About</p>
+            <h2 id="wk-what" class="section-title">vMixの外側にある作業を短くする</h2>
+          </div>
+          <div class="prose">
+            <p>
+              vMix本体でできることを置き換えるアプリではありません。接続先の管理、ショートカットURLの組み立て、Blank入力の一括作成、入力とリストの確認、そしてMultiviewerの配信を担当します。イベント前の準備と、別PCからの確認にかかる時間を減らすのが役割です。
+            </p>
+            <p>
+              アプリの入手は<a href="https://github.com/MikanseiLaboratory/vmix-utility/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>から。Windowsは<code>.msi</code>、macOSは<code>.dmg</code>、Linuxは<code>.AppImage</code>です。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="wk-quick">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Quick start</p>
+            <h2 id="wk-quick" class="section-title">最短でMultiviewerを動かす</h2>
+            <p class="section-lede">4つの操作で終わります。詳しい画面は<a href="/wiki/multiview.html">Multiviewerの使い方</a>にあります。</p>
+          </div>
+
+          <ol class="wiki-steps">
+            <li>
+              <h3>vMixのBlank入力のLayersで、並べたい入力をレイヤーに割り当てる</h3>
+              <p>位置はレイアウトプリセットか、<a href="/wiki/presets.html">プリセットの座標表</a>の数値で決めます。</p>
+            </li>
+            <li>
+              <h3>最後のレイヤーを空けたままにする</h3>
+              <p>あとで枠を描くブラウザ入力を差す場所です。</p>
+            </li>
+            <li>
+              <h3>vmix-utilityのMultiviewページで、その入力のURLをコピーし、vMixにWeb Browser入力として追加する</h3>
+              <p>URLの<code>input=</code>が、組んだBlank入力を指していることを確認します。</p>
+            </li>
+            <li>
+              <h3>追加したBrowser入力を、空けておいた最後のレイヤーに割り当てる</h3>
+              <p>ここまでで枠・入力名・メーターが映像の上に重なります。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="wk-before">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Before you start</p>
+            <h2 id="wk-before" class="section-title">読み始める前に確認しておくこと</h2>
+          </div>
+          <div class="prose">
+            <p>
+              Multiviewerはvmix-utilityが配信するWebページを、vMixのWeb Browser入力として読み込みます。そのため、アプリ側でHTTPサーバーを有効にしておく必要があります。ポートは既定で8089です。vMix側はHTTP APIとTCP APIが有効になっている前提で話を進めます。
+            </p>
+            <p>
+              このWikiの手順は、vMix 30.0.0.25 Proとvmix-utility 2.5.0の組み合わせで確認しました。バージョンが上がると画面の名称や配置が変わることがあるため、見つからない項目があれば<a href="https://github.com/MikanseiLaboratory/vmix-utility/issues" target="_blank" rel="noopener noreferrer">Issues</a>まで知らせてください。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="wk-terms">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Glossary</p>
+            <h2 id="wk-terms" class="section-title">用語</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">このWikiで使う用語</caption>
+              <thead>
+                <tr>
+                  <th scope="col">用語</th>
+                  <th scope="col">このWikiでの意味</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Blank入力</td><td>背景が透明なColour入力。レイヤーを重ねる土台として使います。</td></tr>
+                <tr><td>レイヤー</td><td>vMixの入力設定にあるレイヤー機能。番号が大きいほど手前に描かれます。</td></tr>
+                <tr><td>Web Browser入力</td><td>vMixがURLを読み込んで映像として扱う入力。Multiviewerはこれで読み込みます。</td></tr>
+                <tr><td>Multiviewer</td><td>vmix-utilityが配信する<code>/multiview</code>のページ。枠・入力名・メーターを描きます。</td></tr>
+                <tr><td>Shortcut</td><td>vMixの機能をURLで呼び出す仕組み。<code>Function=</code>に動作を指定します。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout mt-8">
+            <p>
+              手順の追加や誤りの指摘は<a href="https://github.com/MikanseiLaboratory/vmix-utility/issues" target="_blank" rel="noopener noreferrer">GitHubのIssues</a>へ。現場で詰まった箇所を教えてもらえれば、その章を優先して厚くします。
+            </p>
+          </div>
+
+          <p class="article-meta mt-8">最終更新: 2026年12月10日</p>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </body>
+</html>

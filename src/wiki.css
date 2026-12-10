@@ -1,0 +1,162 @@
+/*
+ * Wiki（/wiki/）用のスタイル。
+ * サイト共通の .prose / .data-table / .callout を土台に、
+ * 手順リストとマルチビュープリセットの図だけを足している。
+ */
+
+/* --- 手順リスト --- */
+.wiki-steps {
+  counter-reset: wiki-step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wiki-steps > li {
+  position: relative;
+  margin: 0 0 2rem;
+  padding-left: 3.25rem;
+}
+
+.wiki-steps > li::before {
+  counter-increment: wiki-step;
+  content: counter(wiki-step);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  border: 1px solid rgba(37, 80, 238, 0.25);
+  color: #2549ee;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.wiki-steps h3 {
+  margin-top: 0;
+}
+
+/* --- スクリーンショット --- */
+.wiki-shot {
+  margin: 1.5rem 0 2rem;
+}
+
+.wiki-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: #0b0d10;
+}
+
+.wiki-shot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* --- 枠色の凡例 --- */
+.wiki-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.wiki-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wiki-legend span {
+  width: 1.6rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  border: 3px solid #43a047;
+}
+
+.wiki-legend span.pgm {
+  border-color: #e5484d;
+  border-width: 4px;
+}
+
+.wiki-legend span.idle {
+  border-color: #2a2f36;
+  border-width: 2px;
+}
+
+/* --- マルチビュープリセット --- */
+.wiki-preset {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  align-items: start;
+  margin: 0 0 2.5rem;
+}
+
+.wiki-mv {
+  margin: 0;
+}
+
+.wiki-mv__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: #f4f5f7;
+  overflow: hidden;
+}
+
+.wiki-mv__stage span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(37, 80, 238, 0.45);
+  background: rgba(37, 80, 238, 0.08);
+  color: #2549ee;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.wiki-mv__stage span:nth-child(1) {
+  background: rgba(37, 80, 238, 0.18);
+}
+
+.wiki-mv figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.wiki-preset table {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+}
+
+.wiki-preset th,
+.wiki-preset td {
+  padding: 0.45rem 0.7rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .wiki-preset {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-steps > li {
+    padding-left: 2.75rem;
+  }
+}
