@@ -10,7 +10,7 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 
 | URL | 内容 |
 | --- | --- |
-| `/` | ホーム。ヒーロー、導入企業、プロダクト、技術スタック、ニュース、メンバー、FAQ、問い合わせ |
+| `/` | ホーム。ヒーロー、採用プロダクション、プロダクト、技術スタック、ニュース、メンバー、FAQ、お問い合わせ |
 | `/products/` | プロダクト一覧 |
 | `/products/iryx.html` | Iryx（vMix向けハードウェアコントロールパネル） |
 | `/products/eiviz.html` | eiviz（ソフトウェアスイッチャー） |
@@ -32,20 +32,20 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 4（`@tailwindcss/vite`）
 
-ヘッダー・フッター・ナビゲーションは `src/main.ts` のカスタム要素（`site-header` / `site-footer` / `social-links`）で生成しています。共通の見た目は `src/style.css`、サイト全体のライトテーマは `src/home.css` にまとめています。
+ヘッダー・フッター・ナビゲーションは `src/main.ts` のカスタム要素（`site-header`・`site-footer`・`social-links`）で生成しています。共通の見た目は `src/style.css`、サイト全体のライトテーマは `src/home.css` にまとめています。
 
 ## デザイン
 
 - サイト全体を明るい「フレッシュ」テーマに統一しています。共通スタイルは `src/home.css` にあり、`<html data-theme="fresh">` のときに適用されます。
-- ヘッダーはライト、フッターはダークで統一しています。プロダクト・ニュース・メンバーなどの内部ページも同じ配色です。
+- ヘッダーはライト、フッターはダークです。プロダクト・ニュース・メンバーなどの内部ページも同じ配色にしています。
 - パートナーページ（`partners/index.html`）には、各社の公式サイト・Wikimedia Commons・公式Xアイコンから取得した企業ロゴと、採用大会・イベントのロゴを掲載しています（一部は社名をもとにしたワードマーク）。`public/images/partners/` に WebP で保存しています。ロゴは既定でグレースケール、ホバーでカラーになります。
-- ロゴ画像を差し替える場合は `public/images/partners/` の該当ファイルを置き換えるか、`partners/index.html` の `.partner-card__logo` 内の `<img>` の `src` を変更してください。公式ロゴの提供があった場合は、その画像に差し替えるのが確実です。
-- ロゴ画像は `public/logo-128.png`（白 / ヘッダー・フッター用）、`public/logo-dark.png`（黒 / 構造化データ用）です。
-- ホームの画像は WebP の軽量版（`*-700.webp` / `*-1200.webp` など）を `srcset` で出し分けています。元の JPG / PNG は内部ページと OGP 用に残しています。
+- パートナーロゴを差し替える場合は、`public/images/partners/` の該当ファイルを置き換えるか、`partners/index.html` にある `.partner-card__logo` 内の `<img>` タグで `src` を変更してください。公式ロゴの提供があった場合は、その画像に差し替えるのが確実です。
+- サイトのロゴ画像は `public/logo-128.png`（白、ヘッダー・フッター用）と `public/logo-dark.png`（黒、構造化データ用）です。
+- ホームの画像は WebP の軽量版（`*-700.webp`・`*-1200.webp` など）を `srcset` で出し分けています。元の JPG・PNG は内部ページと OGP 用に残しています。
 
 ## Lighthouse
 
-主要ページはモバイル・デスクトップともに Lighthouse 100 を目標にしています（2026-11-29 時点でホームは Performance / Accessibility / Best Practices / SEO の4項目すべて 100）。
+主要ページはモバイル・デスクトップともに Lighthouse 100 を目標にしています。2026-11-29 時点で、ホームは Performance・Accessibility・Best Practices・SEO の4項目すべて 100 です。
 
 ```bash
 npm run build
@@ -76,7 +76,7 @@ npm run build
 npm run preview
 ```
 
-で `dist/` の内容をローカルで確認できます。
+このコマンドで `dist/` の内容をローカルで確認できます。
 
 ## ニュースを追加するとき
 
@@ -108,13 +108,13 @@ npm run preview
 5. 各ページに次のSEO要素を入れます。
    - 固有の `<title>` と `meta description`
    - `link rel="canonical"`
-   - OGP / Twitter Card
+   - OGP・Twitter Card
    - 構造化データ（`application/ld+json`）
    - パンくずリスト
 
 ## GitHub Pages へのデプロイ
 
 1. リポジトリの **Settings → Pages** で **Build and deployment** の **Source** を **GitHub Actions** に設定します。
-2. `main` ブランチへプッシュすると、[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) がビルドし、Pages に `dist` がデプロイされます。
+2. `main` ブランチへプッシュすると、[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) がビルドを実行し、Pages に `dist` をデプロイします。
 
-`user.github.io` / `org.github.io` 形式のリポジトリでは、サイトはドメインルート（`base: '/'`）で公開されます。
+`user.github.io`・`org.github.io` 形式のリポジトリでは、ドメインルート（`base: '/'`）で公開されます。
