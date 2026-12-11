@@ -265,7 +265,7 @@
                 映像オペレーターが作った、次世代のプロダクション向けグラフィックオペレーションツール・映像スイッチャーです。eiviz / 映像（eizou）+ visual。
               </p>
               <p>
-                既存のツールでは実現が難しかった機能やクロスプラットフォーム対応を、モダンな技術で動く実装として示しています。vMixやOBS Studioの代替を目指してはいません。新しい機能の投入を優先しており、品質やプロダクション向けの安定性でそれらを上回ることは想定していません。
+                既存のツールでは難しかった機能やクロスプラットフォーム対応を、モダンな技術で実装しています。vMixやOBS Studioの代替を目指してはいません。新しい機能の投入を優先しており、品質やプロダクション向けの安定性で上回ることは想定していません。
               </p>
               <p>
                 2026年9月現在、<strong class="font-medium text-zinc-200">プロダクション環境・本番配信での利用は非推奨</strong>です。試験環境や、クラッシュしても差し支えない用途でのテストを前提にしてください。
@@ -376,7 +376,7 @@
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <h3 class="text-xl font-semibold text-white">音声</h3>
             <p class="mt-4 flex-1 text-sm leading-relaxed text-zinc-400 md:text-base">
-              内部ミックスは48 kHzです。MasterとHeadphoneが固定で、AUXを追加できます。ASIOなどデバイス出力にも対応します。
+              内部ミックスは48 kHzです。MasterとHeadphoneが固定で、AUXを追加できます。ASIOなどのデバイス出力にも対応します。
             </p>
             <p class="mt-4">
               <a
@@ -391,7 +391,7 @@
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <h3 class="text-xl font-semibold text-white">互換API</h3>
             <p class="mt-4 flex-1 text-sm leading-relaxed text-zinc-400 md:text-base">
-              vMix HTTP API互換を実装しています。既定はポート8088です。TCPとOBS WebSocketは未実装です。互換先との完全な動作は保証しません。
+              vMix HTTP互換APIを実装しています。既定はポート8088です。TCPとOBS WebSocketは未実装で、完全な互換は保証しません。
             </p>
             <p class="mt-4">
               <a
@@ -500,8 +500,8 @@
               <h3 class="text-lg font-semibold text-white">macOS / Linux</h3>
               <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400 marker:text-cyan-500/80 md:text-base">
                 <li>macOS 14以降のApple Silicon Mac。Intel Mac、外部GPUは対象外</li>
-                <li>開発チームにApple Silicon Macの常用者がいないため、実機での性能は未検証です</li>
-                <li>Linuxは実験的で、現在未実装です</li>
+                <li>開発チームにApple Silicon Macの常用者がいないため、実機での性能は未検証</li>
+                <li>Linuxは実験的で、現在未実装</li>
               </ul>
             </article>
           </div>
@@ -624,7 +624,7 @@
           </h2>
           <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">入手方法・関連リンク</p>
           <p class="mt-4 max-w-2xl text-zinc-400">
-            インストーラはGitHub Releasesから入手できます。Windowsはsetup.exe、macOSはpkgです。
+            インストーラーはGitHub Releasesから入手できます。Windowsはsetup.exe、macOSはpkgです。
           </p>
 
           <div class="mt-10 grid gap-6 lg:grid-cols-2">
@@ -726,13 +726,13 @@
           <div>
             <dt class="text-lg font-semibold text-white">料金はかかりますか？</dt>
             <dd class="mt-3 text-base leading-relaxed text-zinc-400">
-              PolyForm Shield 1.0.0のもと、営利目的を含めて無料で利用できます。有償・無償を問わず、eivizの代わりになる映像スイッチャーを開発・出荷してはいけません。
+              PolyForm Shield 1.0.0のもと、営利目的を含めて無料で利用できます。有償・無償を問わず、eivizの代わりになる映像スイッチャーを開発・出荷することはできません。
             </dd>
           </div>
           <div>
             <dt class="text-lg font-semibold text-white">vMixやOBSの代わりになりますか？</dt>
             <dd class="mt-3 text-base leading-relaxed text-zinc-400">
-              代替を目指していません。既存ソフトウェア向けの資産を活かすため、vMix HTTP互換APIなど一部の互換を備えていますが、完全な互換は保証しません。
+              代替を目指していません。既存ソフトウェア向けの資産を活かすため、vMix HTTP互換APIなど一部の互換機能を備えていますが、完全な互換は保証しません。
             </dd>
           </div>
         </dl>

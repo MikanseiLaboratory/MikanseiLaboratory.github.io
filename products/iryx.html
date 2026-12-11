@@ -60,7 +60,7 @@
               {
                 "@type": "Product",
                 "name": "Iryx Transition Control SW-01",
-                "description": "TC-00のフィードバックを反映した筐体にStreamDeckモジュールを搭載したモデル。vMixとATEMの両方に対応する。"
+                "description": "TC-00のフィードバックを反映した筐体にStream Deckモジュールを搭載したモデル。vMixとATEMの両方に対応する。"
               },
               {
                 "@type": "Product",
@@ -105,7 +105,7 @@
                 "name": "TC-00とSW-01の違いは？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "TC-00は9ボタンの試作・評価機です。SW-01はTC-00のフィードバックを反映した筐体にStreamDeckモジュールを搭載し、USB-Cロックコネクタを採用しています。vMixとATEMの両方を操作できます。"
+                  "text": "TC-00は9ボタンの試作・評価機です。SW-01はTC-00のフィードバックを反映した筐体にStream Deckモジュールを搭載し、USB-Cロックコネクタを採用しています。vMixとATEMの両方を操作できます。"
                 }
               },
               {
@@ -118,10 +118,10 @@
               },
               {
                 "@type": "Question",
-                "name": "StreamDeckは必要ですか？",
+                "name": "Stream Deckは必要ですか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "SW-01はStreamDeckモジュールを内蔵しています。RP-00は、左手のStreamDeckでPreviewを選び、右手のIryxでリプレイを操作する運用を想定しています。"
+                  "text": "SW-01はStream Deckモジュールを内蔵しています。RP-00は、左手のStream DeckでPreviewを選び、右手のIryxでリプレイを操作する運用を想定しています。"
                 }
               },
               {
@@ -145,7 +145,7 @@
                 "name": "価格はいくらですか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "正式版の価格は未定です。TC-00は2026年4月時点で9,980円前後を予定していましたが、正式モデルの価格は確定していません。"
+                  "text": "未定です。TC-00は2026年4月時点で9,980円前後を予定していましたが、正式モデルの価格は確定していません。"
                 }
               },
               {
@@ -200,7 +200,7 @@
             <h1 id="iryx-heading" class="display display--page mt-4">Iryx</h1>
             <p class="mt-3 text-lg font-medium text-zinc-300">vMix専用のハードウェアコントロールパネル</p>
             <p class="lede">
-              Iryxは、RP2040をベースにしたvMix専用のIPコントロールパネルです。MIDIやOSCではなく、vMixのTCP APIを直接呼び出します。ShortcutやActivatorsの設定と、ドライバのインストールは不要です。USBケーブルを接続してから5〜10秒でボタンが反応します。
+              Iryxは、RP2040をベースにしたvMix専用のIPコントロールパネルです。MIDIやOSCではなく、vMixのTCP APIを直接呼び出します。ShortcutやActivatorsの設定、ドライバのインストールは不要です。USBケーブルを接続してから5〜10秒でボタンが反応します。
             </p>
             <div class="cta-row">
               <a class="btn btn--primary" href="mailto:ruk1ium@gmail.com?subject=Iryx%E3%81%AE%E5%B0%8E%E5%85%A5%E3%83%BB%E8%A9%95%E4%BE%A1%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">導入・評価の相談</a>
@@ -236,7 +236,7 @@
               <p class="eyebrow">Background</p>
               <h2 id="iryx-why" class="section-title">Iryxについて</h2>
               <p class="section-lede">
-                vMixはShortcutとActivatorsを設定すれば、MIDIコントローラーでもStreamDeckでも自由に操作できます。その自由度は高いですが、現場ごとにボタンを作り直す必要があり、vMixへの理解も求められます。
+                vMixはShortcutとActivatorsを設定すれば、MIDIコントローラーでもStream Deckでも自由に操作できます。自由度が高い反面、現場ごとにボタンを作り直す必要があり、vMixへの理解も求められます。
               </p>
               <p class="mt-4 text-sm leading-relaxed text-zinc-400">
                 Iryxはボタンの機能を固定しています。GPIOの押下を検知してTCP APIのFUNCTIONを直接呼ぶため、プリセットの読み込みも、ボタンへのショートカット割り当ても不要です。
@@ -245,11 +245,11 @@
             <div class="grid gap-4 sm:grid-cols-2">
               <article class="card card--pad">
                 <h3 class="card-title">設定なしで動く</h3>
-                <p class="card-text">vMixのIPアドレスとCustom1〜4の割り当てを設定します。ShortcutやActivatorsの作成は不要です。</p>
+                <p class="card-text">必要な設定はvMixのIPアドレスとCustom1〜4の割り当てだけです。ShortcutやActivatorsの作成は不要です。</p>
               </article>
               <article class="card card--pad">
                 <h3 class="card-title">右手での操作</h3>
-                <p class="card-text">左手のStreamDeckでPreviewを選び、右手のIryxでCut、Fade、Stingerを実行する構成を想定しています。</p>
+                <p class="card-text">左手のStream DeckでPreviewを選び、右手のIryxでCut、Fade、Stingerを実行する構成を想定しています。</p>
               </article>
               <article class="card card--pad">
                 <h3 class="card-title">キースイッチ</h3>
@@ -257,7 +257,7 @@
               </article>
               <article class="card card--pad">
                 <h3 class="card-title">操作の引き継ぎ</h3>
-                <p class="card-text">ボタン配置と機能が固定されるため、講習と本番で同じ操作感になります。後任への引き継ぎも短くなります。</p>
+                <p class="card-text">ボタン配置と機能が固定されるため、講習と本番で同じ操作感になります。後任への引き継ぎ時間も短くなります。</p>
               </article>
             </div>
           </div>
@@ -298,7 +298,7 @@
             <p class="eyebrow">Lineup</p>
             <h2 id="iryx-lineup" class="section-title">モデルの<br class="hidden md:block" />構成</h2>
             <p class="section-lede">
-              Iryxは1台で完結するのではなく、現場の役割ごとにモデルを分けています。TC / SW / RP / TL / TMの5シリーズを開発中です。
+              Iryxは1台で完結させるのではなく、現場の役割ごとにモデルを分けています。TC / SW / RP / TL / TMの5シリーズを開発中です。
             </p>
           </div>
 
@@ -324,10 +324,10 @@
                 </tr>
                 <tr>
                   <th scope="row" class="font-medium text-white">SW-01</th>
-                  <td>トランジション + StreamDeck</td>
+                  <td>トランジション + Stream Deck</td>
                   <td>USB-C（ロック）</td>
                   <td>開発中・2026年内販売予定</td>
-                  <td>StreamDeckモジュール内蔵。vMix / ATEMモード</td>
+                  <td>Stream Deckモジュール内蔵。vMix / ATEMモード</td>
                 </tr>
                 <tr>
                   <th scope="row" class="font-medium text-white">RP-00</th>
@@ -359,7 +359,7 @@
               <img
                 class="aspect-[16/10] h-auto w-full object-cover"
                 src="/images/iryx-sw01-concept.jpg"
-                alt="Iryx SW-01のコンセプトイメージ。StreamDeckモジュール、ST7789ディスプレイ、Customキー、Cut、Autoを備えた筐体"
+                alt="Iryx SW-01のコンセプトイメージ。Stream Deckモジュール、ST7789ディスプレイ、Customキー、Cut、Autoを備えた筐体"
                 width="1200"
                 height="780"
                 loading="lazy"
@@ -410,11 +410,11 @@
 
               <h3 class="mt-8 text-sm font-semibold text-white">評価で出た声</h3>
               <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400 marker:text-cyan-500/80">
-                <li>押し心地が良い。赤軸とKailh Box Switch V2 Whiteの2種類を試した。</li>
-                <li>設定なしで即運用できた。USB接続から5〜10秒で反応する。</li>
-                <li>Hold（長押し）モードが欲しい → 正式版で実装予定。</li>
-                <li>内蔵ストレージにvMixのプリセットや確認用データを入れてほしい。</li>
-                <li>左手用モデル、Hall Effect版が欲しい → 検討中。</li>
+                <li>「押し心地が良い」（赤軸とKailh Box Switch V2 Whiteの2種類を試用）</li>
+                <li>「設定なしで即運用できた」（USB接続から5〜10秒で反応）</li>
+                <li>「Hold（長押し）モードが欲しい」（正式版で実装予定）</li>
+                <li>「内蔵ストレージにvMixのプリセットや確認用データを入れてほしい」</li>
+                <li>「左手用モデルやHall Effect版が欲しい」（検討中）</li>
               </ul>
             </div>
 
@@ -428,7 +428,7 @@
                   </div>
                   <div class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3">
                     <dt class="text-zinc-500">筐体</dt>
-                    <dd class="text-zinc-200">未着手（基板＋スペーサー）</dd>
+                    <dd class="text-zinc-200">未着手（基板 + スペーサー）</dd>
                   </div>
                   <div class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3">
                     <dt class="text-zinc-500">接続</dt>
@@ -448,7 +448,7 @@
               <article class="card card--pad">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Production</p>
                 <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-                  SW-01は筐体・化粧箱付きで、USB-Cのロックコネクタを採用します。StreamDeckモジュールを内蔵し、PCにはStreamDeckとIryxの2台として認識されます。頒布はBOOTHを予定しています。
+                  SW-01は筐体・化粧箱付きで、USB-Cのロックコネクタを採用します。Stream Deckモジュールを内蔵し、PCにはStream DeckとIryxの2台として認識されます。頒布はBOOTHを予定しています。
                 </p>
               </article>
             </div>
@@ -474,7 +474,7 @@
             </article>
             <article class="card card--pad">
               <h3 class="card-title">ST7789</h3>
-              <p class="card-text">本体の小型ディスプレイに接続状態、vMixのバージョン、PVW/PGMを表示します。</p>
+              <p class="card-text">本体の小型ディスプレイに接続状態、vMixのバージョン、PVW / PGMを表示します。</p>
             </article>
             <article class="card card--pad">
               <h3 class="card-title">USB / LAN</h3>
@@ -510,11 +510,11 @@
             <div class="grid gap-3">
               <article class="card card--pad">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">East Geek Smash</p>
-                <p class="mt-2 text-sm leading-relaxed text-zinc-400">篝火#16のサブ配信で評価試験機を1セット運用。USB接続のみで、説明なしでも操作できたといいます。</p>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">サブ配信で評価試験機を1セット運用。USB接続のみで、説明なしでも操作できたとのことです。</p>
               </article>
               <article class="card card--pad">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">無明遊者</p>
-                <p class="mt-2 text-sm leading-relaxed text-zinc-400">篝火#16の配信で評価試験機を1セット運用。押し心地と即応性について評価をいただきました。</p>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">配信で評価試験機を1セット運用。押し心地と即応性について評価をいただきました。</p>
               </article>
               <article class="card card--pad">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">次回の予定</p>
@@ -585,15 +585,15 @@
             </details>
             <details>
               <summary>TC-00とSW-01の違いは？</summary>
-              <p>TC-00は9ボタンの試作・評価機です。SW-01はTC-00のフィードバックを反映した筐体にStreamDeckモジュールを搭載し、USB-Cロックコネクタを採用しています。vMixとATEMの両方を操作できます。</p>
+              <p>TC-00は9ボタンの試作・評価機です。SW-01はTC-00のフィードバックを反映した筐体にStream Deckモジュールを搭載し、USB-Cロックコネクタを採用しています。vMixとATEMの両方を操作できます。</p>
             </details>
             <details>
               <summary>設定は必要ですか？</summary>
               <p>vMixのIPアドレスとCustom1〜4の割り当て程度です。ShortcutやActivatorsの作成、ドライバのインストールは不要です。USBで接続してから5〜10秒程度でボタンが反応します。</p>
             </details>
             <details>
-              <summary>StreamDeckは必要ですか？</summary>
-              <p>SW-01はStreamDeckモジュールを内蔵しています。RP-00は、左手のStreamDeckでPreviewを選び、右手のIryxでリプレイを操作する運用を想定しています。</p>
+              <summary>Stream Deckは必要ですか？</summary>
+              <p>SW-01はStream Deckモジュールを内蔵しています。RP-00は、左手のStream DeckでPreviewを選び、右手のIryxでリプレイを操作する運用を想定しています。</p>
             </details>
             <details>
               <summary>ATEMは操作できますか？</summary>
@@ -605,7 +605,7 @@
             </details>
             <details>
               <summary>価格はいくらですか？</summary>
-              <p>正式版の価格は未定です。TC-00は2026年4月時点で9,980円前後を予定していましたが、正式モデルの価格は確定していません。</p>
+              <p>未定です。TC-00は2026年4月時点で9,980円前後を予定していましたが、正式モデルの価格は確定していません。</p>
             </details>
             <details>
               <summary>転売や譲渡はできますか？</summary>
