@@ -28,7 +28,7 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 
 ## 技術スタック
 
-- [Vite](https://vitejs.dev/) 6
+- [Vite](https://vitejs.dev/) 8
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 4（`@tailwindcss/vite`）
 

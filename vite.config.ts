@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { newsPlugin } from "./news-plugin";
+import { newsPlugin } from "./news-plugin.ts";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
