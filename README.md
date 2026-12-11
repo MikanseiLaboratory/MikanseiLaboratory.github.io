@@ -19,7 +19,7 @@ Mikansei Laboratory（未完成成果物研究所）の公式サイトです。
 | `/products/vmix-utility.html` | vmix-utility |
 | `/products/srt-uri-generator.html` | SRT URI Generator |
 | `/products/stagetimer.html` | ステージタイマー |
-| `/partners/` | パートナー・採用実績（企業ロゴ、採用放送ロゴ） |
+| `/partners/` | パートナー・採用実績（採用プロダクションのロゴ一覧） |
 | `/members/` | メンバー |
 | `/contact/` | お問い合わせ |
 | `/news/` | ニュース一覧 |
