@@ -2,7 +2,7 @@
   {
     "date": "2026-12-02",
     "title": "サードパーティのATEMコントローラーを開発している",
-    "summary": "Iryxの技術を流用したATEM向けコントロールパネル。LANとUSB-Cの2系統で接続し、2027年中の展開を予定しています。",
+    "summary": "Iryxの技術を流用したATEM向けコントロールパネルです。LANとUSB-Cの2系統で接続し、2027年中の展開を予定しています。",
     "url": "https://note.com/hiiraginil/n/ndf5b37b2b57e",
     "category": "開発",
     "tags": ["ATEM"]
@@ -10,7 +10,7 @@
   {
     "date": "2026-11-23",
     "title": "篝火#16で開発中機材の試験運用をしました",
-    "summary": "East Geek Smashと無明遊者での評価。現場で出た声と、eivizの試験運用の記録。",
+    "summary": "East Geek Smashと無明遊者での評価や現場で出た声、eivizの試験運用を記録しています。",
     "url": "https://note.com/hiiraginil/n/na3fb779a8f4f",
     "category": "試験運用",
     "tags": ["篝火#16"]
@@ -18,7 +18,7 @@
   {
     "date": "2026-05-04",
     "title": "Iryxの試作機を配布しました",
-    "summary": "TC-00を5台配布した記録。評価で出たフィードバックと、SW-01 / RP-00への反映。",
+    "summary": "TC-00を5台配布した記録です。評価で出たフィードバックと、SW-01・RP-00への反映をまとめています。",
     "url": "https://note.com/hiiraginil/n/nba3c054e76a5",
     "category": "試作",
     "tags": ["Iryx"]
@@ -26,7 +26,7 @@
   {
     "date": "2026-05-04",
     "title": "未完成成果物研究所について",
-    "summary": "設立の経緯、活動目的、公開しているプロダクトとメンバー構成について。",
+    "summary": "設立の経緯や活動目的、公開しているプロダクト、メンバー構成を紹介しています。",
     "url": "https://note.com/hiiraginil/n/nf86624d96c53",
     "category": "設立",
     "tags": []
@@ -34,7 +34,7 @@
   {
     "date": "2026-04-01",
     "title": "vMix専用コンパネを作っている",
-    "summary": "開発の動機、TC-00の立ち位置、リプレイモデルの構想、ファームウェアとハードウェアの設計。",
+    "summary": "開発の動機、TC-00の立ち位置、リプレイモデルの構想、ファームウェアとハードウェアの設計について書いています。",
     "url": "https://note.com/hiiraginil/n/n17d77bb9683c",
     "category": "開発",
     "tags": ["Iryx"]
