@@ -7,13 +7,13 @@
     <title>Stream Deck プラグイン | vMix・ATEM・OBS を物理キーで操作 | 未完成成果物研究所</title>
     <meta
       name="description"
-      content="vMix、ATEM、OBS WebSocket、Roland V-160HD/V-60HD/V-1-4K、Panasonic KAIROS、HyperDeck、任意のHTTP APIを操作するStream Deckプラグイン。MIT / Apache-2.0で公開し、プラグインSDKも提供しています。"
+      content="vMix、ATEM、OBS WebSocket、Roland V-160HD・V-60HD・V-1-4K、Panasonic KAIROS、HyperDeck、任意のHTTP APIを操作するStream Deckプラグイン。MIT / Apache-2.0で公開し、プラグインSDKも提供しています。"
     />
     <link rel="canonical" href="https://mikansei.dev/products/streamdeck.html" />
     <meta property="og:title" content="Stream Deck プラグイン | vMix・ATEM・OBS を物理キーで操作" />
     <meta
       property="og:description"
-      content="配信機材をStream Deckから直接操作する9つのプラグイン。vMix、ATEM、OBS、Roland、KAIROS、HyperDeck、HTTP。"
+      content="配信機材をStream Deckから直接操作する9つのプラグイン。vMix、ATEM、OBS、Roland、KAIROS、HyperDeck、任意のHTTP APIに対応。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mikansei.dev/products/streamdeck.html" />
@@ -67,7 +67,7 @@
                 "name": "複数台の機材を1つのプロファイルから操作できますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "vMix、OBS、ATEMのプラグインは名前付きのインスタンスを複数登録できます。ATEMはグループを作り、1つのキーから複数台へ同時に送ることもできます。"
+                  "text": "vMix、OBS、ATEMのプラグインは名前付きのインスタンスを複数登録できます。ATEMはグループを作り、1つのキーで複数台を同時に操作することもできます。"
                 }
               },
               {
@@ -173,7 +173,7 @@
                 <span class="status-pill status-pill--active">v0.5.2</span>
               </div>
               <p class="card-text">
-                vMixのTCP API（Web Controller、既定ポート8099）に接続し、Input・Mix・オーバーレイ・録画や配信をキーから操作します。複数台は名前付きで登録できます。
+                vMixのTCP API（Web Controller、既定ポート8099）に接続し、Input、Mix、オーバーレイ、録画・配信をキーから操作します。複数台を名前付きで登録できます。
               </p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>vMix（TCP API有効） / Stream Deck 6.4以降</li>
@@ -217,7 +217,7 @@
                 <span class="status-pill status-pill--active">v0.3.1</span>
               </div>
               <p class="card-text">
-                OBS Studio 30.2以降に同梱のobs-websocket 5.5に接続し、シーン切り替え、配信・録画、音声ミュート、スタジオモードを操作します。複数のOBSを名前付きで登録できます。
+                OBS Studio 30.2以降に同梱のobs-websocket 5.5に接続します。シーン切り替え、配信・録画、音声ミュート、スタジオモードに対応し、複数のOBSを名前付きで登録できます。
               </p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>OBS Studio 30.2以降 / Stream Deck 6.4以降</li>
@@ -259,10 +259,10 @@
                 </div>
                 <span class="status-pill status-pill--active">v0.3.0</span>
               </div>
-              <p class="card-text">V-160HDと同じ操作系です。PGM / PRV / AUXの切り替え、PinP・SPLIT・DSK、オーディオをLANから操作します。</p>
+              <p class="card-text">V-160HDと同じ操作系です。LAN経由でPGM / PRV / AUXの切り替え、PinP・SPLIT・DSK、オーディオを操作します。</p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>Roland V-60HD（非公式）</li>
-                <li>TCP 8023。同時接続は1本で、V-60HD RCSとは併用できません</li>
+                <li>TCP 8023 / 同時接続は1本（V-60HD RCSとは併用できません）</li>
                 <li>MIT</li>
               </ul>
               <div class="mt-5 flex flex-wrap gap-4">
@@ -280,7 +280,7 @@
                 <span class="status-pill status-pill--active">v0.4.1</span>
               </div>
               <p class="card-text">
-                LAN CONTROL（TCP 8023、8文字のパスワード）でV-1-4Kを操作します。PGM / PSTのクロスポイント、CUT / AUTO、DSK・PinP・SPLIT・ROI、オーディオ、PTZに対応します。ダイヤルではビデオフェーダーやトランジション時間を調整できます。
+                LAN CONTROL（TCP 8023、8文字のパスワード）でV-1-4Kに接続します。PGM / PSTのクロスポイント、CUT / AUTO、DSK・PinP・SPLIT・ROI、オーディオ、PTZに対応します。ダイヤルではビデオフェーダーやトランジション時間を調整できます。
               </p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>Roland V-1-4K（非公式）</li>
@@ -324,7 +324,7 @@
                 <span class="status-pill status-pill--active">v0.4.1</span>
               </div>
               <p class="card-text">
-                HyperDeck Ethernet Protocol（TCP 9993）で、再生・録画・停止、スロットとクリップの選択、ファイル形式、タイムコード、状態監視を操作します。複数台は名前付きで登録できます。
+                HyperDeck Ethernet Protocol（TCP 9993）で接続します。再生・録画・停止、スロットとクリップの選択、ファイル形式、タイムコード、状態監視に対応し、複数台を名前付きで登録できます。
               </p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>Blackmagic Design HyperDeck（非公式）</li>
@@ -346,7 +346,7 @@
                 <span class="status-pill status-pill--active">v0.4.0</span>
               </div>
               <p class="card-text">
-                ボタンとダイヤルから任意のHTTPリクエストを送ります。GET / POST / PUT / DELETE / PATCHなどに対応し、押下時と解放時で別のURLを指定できます。
+                キーとダイヤルから任意のHTTPリクエストを送ります。GET / POST / PUT / DELETE / PATCHなどに対応し、押したときと離したときで別のURLを指定できます。
               </p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
                 <li>Basic認証 / Authorizationヘッダー / リクエスト本文</li>
@@ -368,7 +368,7 @@
             <p class="eyebrow">Compare</p>
             <h2 id="sd-compare" class="section-title">Bitfocus Companionとの違い</h2>
             <p class="section-lede">
-              Companionは多数の機材を1つのアプリにまとめるツールです。本プラグインは機材ごとに独立したStream Deckのプラグインで、設定はProperty Inspectorの中で完結します。
+              Companionは多数の機材を1つのアプリでまとめて管理します。本プラグインは機材ごとに独立していて、設定もProperty Inspectorの中で完結します。
             </p>
           </div>
 
@@ -376,9 +376,9 @@
             <article class="card card--pad">
               <h3 class="card-title">Stream Deck プラグイン</h3>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
-                <li>使う機材のプラグインだけを入れて使います</li>
+                <li>使う機材のプラグインだけを入れます</li>
                 <li>設定はStream DeckのProperty Inspectorで行います</li>
-                <li>キーとダイヤルのアクションを機材の操作に直接割り当てます</li>
+                <li>キーとダイヤルに機材の操作を直接割り当てます</li>
                 <li>MIT または Apache-2.0</li>
               </ul>
             </article>
@@ -395,7 +395,7 @@
 
           <div class="callout mt-6">
             <p>
-              機材が数台ならプラグインだけで足ります。拠点や機材が多く、1つの画面からまとめて操作したいならCompanionが向いています。両方を同じStream Deckで使う場合は<a href="https://github.com/MikanseiLaboratory/integratedeck" target="_blank" rel="noopener noreferrer">Integratedeck</a>が使えます。
+              機材が数台ならプラグインだけで足ります。拠点や機材が多く、1つの画面からまとめて操作したいならCompanionが向いています。同じStream Deckで併用する場合は<a href="https://github.com/MikanseiLaboratory/integratedeck" target="_blank" rel="noopener noreferrer">Integratedeck</a>が使えます。
             </p>
           </div>
         </div>
@@ -421,7 +421,7 @@
             <li class="card card--pad">
               <p class="font-mono text-[11px] text-cyan-400/90">03</p>
               <h3 class="mt-2 card-title">接続先を設定</h3>
-              <p class="card-text">キーにアクションを置き、Property Inspectorで接続先と入力名を選びます。vMixはTCP APIを有効にしてください。</p>
+              <p class="card-text">キーにアクションを置き、Property Inspectorで接続先と入力名を選びます。</p>
             </li>
           </ol>
 
@@ -447,7 +447,7 @@
             </a>
             <a class="card card--link card--pad" href="https://github.com/MikanseiLaboratory/StreamDeckPluginSharp" target="_blank" rel="noopener noreferrer">
               <h3 class="card-title">StreamDeckPluginSharp</h3>
-              <p class="card-text">.NET 8向けSDK。プロトコルv2.0、非同期ハンドラ、DI、Property Inspector連携。Apache-2.0。</p>
+              <p class="card-text">.NET 8向けSDK。プロトコルv2.0、非同期ハンドラ、DI、Property Inspector連携に対応します。Apache-2.0。</p>
             </a>
             <a class="card card--link card--pad" href="https://github.com/MikanseiLaboratory/streamdeck-pi-client" target="_blank" rel="noopener noreferrer">
               <h3 class="card-title">streamdeck-pi-client</h3>
@@ -482,7 +482,7 @@
             </details>
             <details>
               <summary>複数台の機材を1つのプロファイルから操作できますか？</summary>
-              <p>vMix、OBS、ATEMのプラグインは名前付きのインスタンスを複数登録できます。ATEMはグループを作り、1つのキーから複数台へ同時に送ることもできます。</p>
+              <p>vMix、OBS、ATEMのプラグインは名前付きのインスタンスを複数登録できます。ATEMはグループを作り、1つのキーで複数台を同時に操作することもできます。</p>
             </details>
             <details>
               <summary>接続できないときはどこを見ればいいですか？</summary>
