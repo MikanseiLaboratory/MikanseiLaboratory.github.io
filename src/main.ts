@@ -34,6 +34,7 @@ const RESOURCE_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: "https://x.com/MikanseiDev", label: "X（@MikanseiDev）", external: true },
   { href: "https://discord.gg/YUbmg9Hq37", label: "Discord コミュニティ", external: true },
   { href: "https://github.com/MikanseiLaboratory/manuals", label: "マニュアル", external: true },
+  { href: "https://vmix-utility.mikansei.dev/", label: "vmix-utility Wiki", external: true },
   { href: "https://subs.twitch.tv/flowingspdg", label: "Twitch で支援", external: true },
 ];
 
