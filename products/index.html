@@ -99,7 +99,7 @@
             デスクトップアプリ、ソフトウェア、ライブラリは基本的にすべて公開しており、商用利用も可能です。
           </p>
           <ul class="chips">
-            <li class="chip chip--accent">7 products</li>
+            <li class="chip">7 products</li>
             <li class="chip">Hardware</li>
             <li class="chip">Desktop</li>
             <li class="chip">Stream Deck</li>
@@ -132,7 +132,7 @@
               <ul class="chips">
                 <li class="chip">SW-01</li>
                 <li class="chip">Replay RP-00</li>
-                <li class="chip chip--warm">2026年 販売予定</li>
+                <li class="chip chip--warm">2026年内 販売予定</li>
               </ul>
               <span class="link-arrow mt-6">Iryxの詳細を見る</span>
             </div>
@@ -188,13 +188,13 @@
             </a>
 
             <a href="/products/streamdeck.html" class="tile">
-              <div class="tile__visual key-grid" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <div class="tile__media tile__media--contain">
+                <img src="/images/streamdeck-hero-700.webp" srcset="/images/streamdeck-hero-700.webp 700w, /images/streamdeck-hero-1200.webp 1200w" sizes="(min-width: 1024px) 360px, 50vw" width="700" height="350" alt="Stream Deck プラグイン「vMix Remote」の機能紹介。Stream Deck XL のキーとダイヤルに操作を割り当てる" loading="lazy" decoding="async" />
               </div>
               <div class="tile__body">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="card-title">Stream Deck プラグイン</h3>
-                  <span class="status-pill status-pill--active">9 plugins</span>
+                  <span class="status-pill status-pill--quiet">9 plugins</span>
                 </div>
                 <p class="card-text">vMix、ATEM、OBS、Roland、KAIROS、HyperDeck、任意のHTTP APIを物理キーから操作します。</p>
                 <div class="tile__foot"><span class="chip">Elgato Stream Deck</span><span class="link-arrow">詳細</span></div>
@@ -217,7 +217,7 @@
 
             <a href="/products/vmix-utility.html" class="tile">
               <div class="tile__media">
-                <img src="/images/vmix-hero.jpg" alt="複数モニターを備えたライブ制作環境" width="1536" height="1024" loading="lazy" decoding="async" />
+                <img src="/images/vmix-utility-hero-700.webp" srcset="/images/vmix-utility-hero-700.webp 700w, /images/vmix-utility-hero-1200.webp 1200w" sizes="(min-width: 1024px) 360px, 50vw" width="700" height="410" alt="vmix-utilityの接続一覧画面。左にメニュー、右に接続先の一覧を表示している" loading="lazy" decoding="async" />
               </div>
               <div class="tile__body">
                 <div class="flex items-start justify-between gap-3">
@@ -230,16 +230,13 @@
             </a>
 
             <a href="/products/srt-uri-generator.html" class="tile">
-              <div class="tile__visual flex-col items-start justify-center gap-1 bg-black/40 p-6 font-mono text-[11px] leading-relaxed text-zinc-400" aria-hidden="true">
-                <p class="text-cyan-300">srt://example.com:6000</p>
-                <p>?mode=caller</p>
-                <p>&amp;latency=2000000</p>
-                <p class="text-amber-200">&amp;passphrase=••••</p>
+              <div class="tile__media">
+                <img src="/images/srt-uri-generator-hero-700.webp" srcset="/images/srt-uri-generator-hero-700.webp 700w, /images/srt-uri-generator-hero-1200.webp 1200w" sizes="(min-width: 1024px) 360px, 50vw" width="700" height="438" alt="SRT URI Generatorの画面。接続先の入力欄と出力形式のタブ" loading="lazy" decoding="async" />
               </div>
               <div class="tile__body">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="card-title">SRT URI Generator</h3>
-                  <span class="status-pill status-pill--active">web tool</span>
+                  <span class="status-pill status-pill--quiet">web tool</span>
                 </div>
                 <p class="card-text">OBS、FFmpeg、vMix、MediaMTX向けのSRT URIをブラウザ内で生成するツール。</p>
                 <div class="tile__foot"><span class="chip">ブラウザ完結</span><span class="link-arrow">詳細</span></div>
@@ -247,10 +244,8 @@
             </a>
 
             <a href="/products/stagetimer.html" class="tile">
-              <div class="tile__visual timer-display bg-black/30" aria-hidden="true">
-                <p class="timer-display__label">Stage timer</p>
-                <p class="timer-display__value">12:00<span>.</span>00</p>
-                <p class="timer-display__label">Controller / Stage</p>
+              <div class="tile__media">
+                <img src="/images/stagetimer-hero-700.webp" srcset="/images/stagetimer-hero-700.webp 700w, /images/stagetimer-hero-1200.webp 1200w" sizes="(min-width: 1024px) 360px, 50vw" width="700" height="438" alt="ステージタイマーの操作画面。進行中のタイマーと残り時間を表示している" loading="lazy" decoding="async" />
               </div>
               <div class="tile__body">
                 <div class="flex items-start justify-between gap-3">
@@ -265,7 +260,7 @@
 
           <div class="mt-10">
             <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">Other repositories</h3>
-            <ul class="mt-4 grid gap-x-8 gap-y-2 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="repo-list mt-4 grid gap-x-8 gap-y-2 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-3">
               <li><a class="link-arrow" href="https://github.com/MikanseiLaboratory/bi-kanpe" target="_blank" rel="noopener noreferrer">bi-kanpe — 双方向カンペ</a></li>
               <li><a class="link-arrow" href="https://github.com/MikanseiLaboratory/productiondeck" target="_blank" rel="noopener noreferrer">ProductionDeck — Stream Deck互換ファームウェア</a></li>
               <li><a class="link-arrow" href="https://github.com/MikanseiLaboratory/obs-sync" target="_blank" rel="noopener noreferrer">obs-sync — 複数OBSの同期</a></li>

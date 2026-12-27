@@ -24,6 +24,7 @@
     @apply min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased;
     background-color: #07080b;
     overflow-x: clip;
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -62,8 +63,16 @@
     }
   }
 
+  /* Page container: same 1180px measure as .wrap on the home page. */
   .shell {
-    @apply mx-auto w-full max-w-[88rem] px-5 md:px-8;
+    @apply mx-auto w-full max-w-[73.75rem];
+    padding-inline: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .shell {
+      padding-inline: 20px;
+    }
   }
 
   .section {
@@ -135,7 +144,6 @@
 
   .btn--primary {
     @apply bg-white text-zinc-950 hover:bg-cyan-300;
-    box-shadow: 0 12px 40px -18px rgba(34, 211, 238, 0.7);
   }
 
   .btn--accent {
@@ -399,79 +407,6 @@
     @apply mt-1 text-sm text-zinc-200;
   }
 
-  .status-board {
-    @apply w-full max-w-[34rem] overflow-hidden rounded-2xl border border-white/10 bg-[#080a0f]/85 font-mono text-xs backdrop-blur-md;
-    box-shadow: 0 40px 90px -50px rgba(34, 211, 238, 0.45);
-  }
-
-  .status-board__bar {
-    @apply flex items-center justify-between border-b border-white/10 px-4 py-3 text-[10px] uppercase tracking-[0.22em] text-zinc-500;
-  }
-
-  .status-board__dot {
-    @apply inline-block h-1.5 w-1.5 rounded-full bg-cyan-400;
-    box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
-  }
-
-  .status-board__row {
-    @apply flex items-center justify-between gap-4 border-b border-white/[0.06] px-4 py-3 last:border-b-0;
-  }
-
-  .status-board__row dt {
-    @apply text-zinc-500;
-    white-space: nowrap;
-  }
-
-  .status-board__row dd {
-    @apply text-right text-zinc-200;
-    overflow-wrap: anywhere;
-  }
-
-  /* ── Product tiles / key grid ───────────────────────────── */
-  .key-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.55rem;
-    padding: 1.35rem;
-    width: 100%;
-  }
-
-  .key-grid span {
-    aspect-ratio: 1.25;
-    border-radius: 0.6rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-
-  .key-grid span:nth-child(2) {
-    border-color: rgba(34, 211, 238, 0.55);
-    background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.35), rgba(34, 211, 238, 0.05));
-    box-shadow: 0 0 14px -6px rgba(34, 211, 238, 0.6);
-  }
-
-  .timer-display {
-    @apply flex h-full flex-col justify-center gap-2 p-7;
-  }
-
-  .timer-display__value {
-    font-family: var(--font-mono);
-    font-size: clamp(2.6rem, 5vw, 3.6rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    color: #fff;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .timer-display__value span {
-    color: #22d3ee;
-  }
-
-  .timer-display__label {
-    @apply font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500;
-  }
-
   /* ── Prose (news / article) ─────────────────────────────── */
   .prose {
     max-width: 46rem;
@@ -567,11 +502,20 @@
   }
 
   .data-table td {
-    @apply border-b border-white/[0.06] px-4 py-3 align-top text-zinc-300 last:border-b-0;
+    @apply border-b border-white/[0.06] px-4 py-3 align-top text-zinc-300;
   }
 
+  .data-table tr:last-child th,
   .data-table tr:last-child td {
     border-bottom: 0;
+  }
+
+  .data-table tbody tr {
+    transition: background-color 0.15s ease;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.04);
   }
 
   /* ── FAQ ────────────────────────────────────────────────── */

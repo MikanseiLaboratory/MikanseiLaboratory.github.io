@@ -34,7 +34,7 @@ function chips(item: NewsItem): string {
     .map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`)
     .join("");
   return `<time datetime="${item.date}">${dotted(item.date)}</time>
-                  <span class="chip chip--warm">${escapeHtml(item.category)}</span>${tags}`;
+                  <span class="chip">${escapeHtml(item.category)}</span>${tags}`;
 }
 
 const ARROW = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>`;

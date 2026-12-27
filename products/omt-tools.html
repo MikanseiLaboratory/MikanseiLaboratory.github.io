@@ -146,7 +146,7 @@
     <site-header data-current="products"></site-header>
 
     <main id="main" class="page-main">
-      <nav class="mx-auto max-w-6xl px-4 pt-8 text-sm text-zinc-500" aria-label="パンくずリスト">
+      <nav class="shell pt-8 text-sm text-zinc-500" aria-label="パンくずリスト">
         <a
           href="/"
           class="rounded text-cyan-400/90 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
@@ -163,18 +163,15 @@
       </nav>
 
       <!-- Hero -->
-      <section
-        class="relative overflow-hidden border-b border-zinc-800 bg-gradient-to-b from-zinc-900/80 via-zinc-950 to-zinc-950 px-4 pb-16 pt-10 md:pb-24 md:pt-14"
-        aria-labelledby="omt-tools-hero"
-      >
+      <section class="relative overflow-hidden border-zinc-800 bg-gradient-to-b from-zinc-900/80 via-zinc-950 to-zinc-950 pb-16 pt-10 md:pb-24 md:pt-14" aria-labelledby="omt-tools-hero" >
         <div
           class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(34,211,238,0.12),transparent)]"
           aria-hidden="true"
         ></div>
-        <div class="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="relative grid shell items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">OMT Community Tools</p>
-            <h1 id="omt-tools-hero" class="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-white md:text-5xl">
+            <h1 id="omt-tools-hero" class="mt-3 max-w-3xl text-balance text-2xl font-semibold tracking-tight text-white md:text-4xl">
               Open Media Transport 向けの<br class="hidden md:block" />制作ユーティリティ
             </h1>
             <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
@@ -191,29 +188,29 @@
             <div class="mt-10 flex flex-wrap gap-3">
               <a
                 href="https://github.com/MikanseiLaboratory/omt-community-tools/releases"
-                class="inline-flex items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                class="btn btn--primary"
                 target="_blank"
                 rel="noopener noreferrer"
                 >ダウンロード（Releases）</a
               >
               <a
                 href="https://github.com/MikanseiLaboratory/omt-community-tools"
-                class="inline-flex items-center justify-center rounded-xl border border-zinc-600 bg-zinc-900/50 px-5 py-3 text-sm font-medium text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                class="btn btn--ghost"
                 target="_blank"
                 rel="noopener noreferrer"
                 >GitHub</a
               >
               <a
                 href="#what-is-omt"
-                class="inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-transparent px-5 py-3 text-sm font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                class="btn btn--ghost"
                 >OMTとは？</a
               >
             </div>
-            <ul class="mt-8 flex flex-wrap gap-2 text-xs text-zinc-500">
-              <li class="rounded-md border border-zinc-700 bg-zinc-900/50 px-2.5 py-1 text-zinc-300">Windows（x64 / Arm64）</li>
-              <li class="rounded-md border border-zinc-700 bg-zinc-900/50 px-2.5 py-1 text-zinc-300">macOS（Intel / Apple Silicon）</li>
-              <li class="rounded-md border border-zinc-700 bg-zinc-900/50 px-2.5 py-1 text-zinc-300">PolyForm Shield 1.0.0</li>
-              <li class="rounded-md border border-zinc-700 bg-zinc-900/50 px-2.5 py-1 text-zinc-300">コミュニティ製・ソース公開</li>
+            <ul class="chips">
+              <li class="chip">Windows（x64 / Arm64）</li>
+              <li class="chip">macOS（Intel / Apple Silicon）</li>
+              <li class="chip">PolyForm Shield 1.0.0</li>
+              <li class="chip">コミュニティ製・ソース公開</li>
             </ul>
           </div>
           <figure class="media-frame bg-zinc-950">
@@ -229,8 +226,8 @@
         </div>
       </section>
 
-      <section class="border-b border-zinc-800 bg-zinc-950 px-4 py-12 md:py-16" aria-labelledby="omt-flow-heading">
-        <div class="mx-auto max-w-6xl">
+      <section class="border-zinc-800 bg-zinc-950 py-12 md:py-16" aria-labelledby="omt-flow-heading">
+        <div class="shell">
           <h2 id="omt-flow-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Workflow</h2>
           <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">現場での使い方</p>
           <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -259,12 +256,8 @@
       </section>
 
       <!-- What is OMT -->
-      <section
-        id="what-is-omt"
-        class="border-b border-zinc-800 bg-zinc-900/20 px-4 py-16 md:py-24"
-        aria-labelledby="what-is-omt-heading"
-      >
-        <div class="mx-auto max-w-6xl">
+      <section id="what-is-omt" class="border-zinc-800 bg-zinc-900/20 py-16 md:py-24" aria-labelledby="what-is-omt-heading" >
+        <div class="shell">
           <h2 id="what-is-omt-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
             What is OMT
           </h2>
@@ -306,30 +299,18 @@
       </section>
 
       <!-- Suite tools (Ask / NDI Tools style cards) -->
-      <section class="mx-auto max-w-6xl px-4 py-16 md:py-24" aria-labelledby="suite-heading">
+      <section class="shell py-16 md:py-24" aria-labelledby="suite-heading">
         <h2 id="suite-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Suite</h2>
         <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">含まれるツール</p>
         <p class="mt-4 max-w-2xl text-zinc-400">
           ランチャーから各アプリを起動できます。Studio Monitor、Test Patterns、Config Manager、Discovery Server を同梱しています。
         </p>
 
-        <div class="mt-10 overflow-hidden rounded-2xl border border-zinc-800">
-          <img
-            src="/images/tech-protocol.jpg"
-            alt="IP 映像伝送のイメージ"
-            width="1536"
-            height="1024"
-            class="h-48 w-full object-cover md:h-64"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
         <ul class="mt-8 grid gap-6 md:grid-cols-2">
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-xl font-semibold text-white">Studio Monitor</h3>
-              <span class="shrink-0 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-medium text-cyan-300"
+              <span class="chip"
                 >利用可</span
               >
             </div>
@@ -341,7 +322,7 @@
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-xl font-semibold text-white">Test Patterns</h3>
-              <span class="shrink-0 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-medium text-cyan-300"
+              <span class="chip"
                 >利用可</span
               >
             </div>
@@ -353,7 +334,7 @@
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-xl font-semibold text-white">Config Manager</h3>
-              <span class="shrink-0 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-medium text-cyan-300"
+              <span class="chip"
                 >利用可</span
               >
             </div>
@@ -365,7 +346,7 @@
           <li class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-xl font-semibold text-white">Discovery Server</h3>
-              <span class="shrink-0 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-medium text-cyan-300"
+              <span class="chip"
                 >利用可</span
               >
             </div>
@@ -378,8 +359,8 @@
       </section>
 
       <!-- Use cases -->
-      <section class="border-y border-zinc-800 bg-zinc-900/20 px-4 py-16 md:py-24" aria-labelledby="use-heading">
-        <div class="mx-auto max-w-6xl">
+      <section class="border-zinc-800 bg-zinc-900/20 py-16 md:py-24" aria-labelledby="use-heading">
+        <div class="shell">
           <h2 id="use-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Use cases</h2>
           <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">主な用途・利用例</p>
           <ul class="mt-8 list-disc space-y-3 pl-5 text-base leading-relaxed text-zinc-400 marker:text-cyan-500/80 md:text-lg">
@@ -392,7 +373,7 @@
       </section>
 
       <!-- NDI Tools context (SEO / inflow) -->
-      <section class="mx-auto max-w-6xl px-4 py-16 md:py-24" aria-labelledby="ndi-context-heading">
+      <section class="shell py-16 md:py-24" aria-labelledby="ndi-context-heading">
         <h2 id="ndi-context-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
           For NDI Tools users
         </h2>
@@ -426,12 +407,8 @@
       </section>
 
       <!-- Download & links -->
-      <section
-        id="download"
-        class="border-t border-zinc-800 bg-zinc-900/25 px-4 py-16 md:py-24"
-        aria-labelledby="links-heading"
-      >
-        <div class="mx-auto max-w-6xl">
+      <section id="download" class="border-zinc-800 bg-zinc-900/25 py-16 md:py-24" aria-labelledby="links-heading" >
+        <div class="shell">
           <h2 id="links-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
             Download &amp; links
           </h2>
@@ -546,8 +523,8 @@
         </div>
       </section>
 
-      <section class="border-t border-zinc-800 bg-zinc-900/15 px-4 py-16 md:py-24" aria-labelledby="omt-stack-heading">
-        <div class="mx-auto max-w-6xl">
+      <section class="border-zinc-800 bg-zinc-900/15 py-16 md:py-24" aria-labelledby="omt-stack-heading">
+        <div class="shell">
           <h2 id="omt-stack-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Runtime</h2>
           <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">メディアスタック</p>
           <p class="mt-4 max-w-2xl text-zinc-400">
@@ -571,7 +548,7 @@
       </section>
 
       <!-- FAQ (visible + schema) -->
-      <section class="mx-auto max-w-6xl px-4 py-16 md:py-24" aria-labelledby="faq-heading">
+      <section class="shell py-16 md:py-24" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">FAQ</h2>
         <p class="mt-3 text-2xl font-semibold text-white md:text-3xl">よくある質問</p>
         <dl class="mt-10 space-y-8 max-w-3xl">
@@ -598,7 +575,7 @@
         </dl>
       </section>
 
-      <div class="mx-auto max-w-6xl px-4 pb-16">
+      <div class="shell pb-16">
         <p>
           <a
             href="/index.html"

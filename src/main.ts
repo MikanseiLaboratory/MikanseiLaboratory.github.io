@@ -153,7 +153,7 @@ class SiteHeader extends HTMLElement {
 
     this.innerHTML = `
       <header class="site-header" data-site-header>
-        <div class="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-3 px-5 md:h-[4.5rem] md:px-8">
+        <div class="shell flex h-16 items-center justify-between gap-3 md:h-[4.5rem]">
           <a href="${homeHref}" class="brand">
             <img
               src="/logo-128.png"
@@ -207,7 +207,7 @@ class SiteHeader extends HTMLElement {
           </nav>
           <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-5">
             ${socialIconNav("公式の GitHub、X、Discord（モバイル）")}
-            <a href="/contact/" class="btn btn--primary">お問い合わせ</a>
+            <a href="/contact/" class="btn btn--ghost">お問い合わせ</a>
           </div>
         </div>
       </header>
@@ -273,8 +273,9 @@ class SiteFooter extends HTMLElement {
       : `<div class="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
             <div>
               <p class="eyebrow">Contact</p>
+              <p class="mt-3 text-lg font-semibold text-white md:text-xl">ご相談・ご質問はお問い合わせへ</p>
             </div>
-            <a class="btn btn--primary" href="/contact/">お問い合わせ</a>
+            <a class="btn btn--ghost" href="/contact/">お問い合わせ</a>
           </div>`;
     const productLinks = PRODUCT_LINKS.map(
       (link) => `<li><a class="footer-link" href="${link.href}">${link.label}</a></li>`,
@@ -328,7 +329,7 @@ class SiteFooter extends HTMLElement {
 
           <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-zinc-500 md:flex-row md:items-start md:justify-between">
             <p>© ${year} 未完成成果物研究所 / Mikansei Laboratory</p>
-            <p class="max-w-2xl md:text-right">
+            <p class="footer-legal max-w-3xl md:text-right">
               vMix、ATEM、Stream Deck、OMT、NDI などは各社の商標または登録商標です。当サイトで配布するツールは各社の公式製品ではありません。
             </p>
           </div>

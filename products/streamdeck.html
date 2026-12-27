@@ -19,11 +19,11 @@
     <meta property="og:url" content="https://mikansei.dev/products/streamdeck.html" />
     <meta property="og:site_name" content="未完成成果物研究所" />
     <meta property="og:locale" content="ja_JP" />
-    <meta property="og:image" content="https://mikansei.dev/images/tech-gear.jpg" />
+    <meta property="og:image" content="https://mikansei.dev/images/streamdeck-og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Stream Deck プラグイン | vMix・ATEM・OBS を物理キーで操作" />
     <meta name="twitter:description" content="配信機材をStream Deckから直接操作する9つのプラグイン。" />
-    <meta name="twitter:image" content="https://mikansei.dev/images/tech-gear.jpg" />
+    <meta name="twitter:image" content="https://mikansei.dev/images/streamdeck-og.jpg" />
     <meta name="theme-color" content="#f7f7f4" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="alternate" type="application/rss+xml" title="未完成成果物研究所 ニュース" href="/news/feed.xml" />
@@ -125,7 +125,7 @@
           <div>
             <div class="flex flex-wrap items-center gap-3">
               <p class="eyebrow">Elgato Stream Deck plugins</p>
-              <span class="status-pill status-pill--active">9 plugins</span>
+              <span class="chip">9 plugins</span>
             </div>
             <h1 id="sd-heading" class="display display--page mt-4">Stream Deck プラグイン</h1>
             <p class="lede">
@@ -139,19 +139,21 @@
               <li class="chip">Stream Deck 6.4以降</li>
               <li class="chip">Windows / macOS</li>
               <li class="chip">MIT / Apache-2.0</li>
-              <li class="chip chip--warm">篝火#16 採用</li>
+              <li class="chip">篝火#16 採用</li>
             </ul>
           </div>
 
-          <div class="card p-6 md:p-8">
-            <div class="key-grid" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <p class="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-              dev.mikanseilaboratory.vmix
-            </p>
-          </div>
+          <figure class="page-hero__media page-hero__media--screenshot">
+            <img
+              src="/images/streamdeck-hero-1200.webp"
+              srcset="/images/streamdeck-hero-700.webp 700w, /images/streamdeck-hero-1200.webp 1200w"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              width="1200"
+              height="600"
+              alt="Stream Deck プラグイン「vMix Remote」の機能紹介。Stream Deck XL のキーとダイヤルに操作を割り当てる"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
@@ -163,14 +165,14 @@
             <p class="section-lede">いずれもGitHub Releasesから<code class="rounded bg-white/[0.07] px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-200">.streamDeckPlugin</code>をダウンロードし、ダブルクリックでインストールできます。</p>
           </div>
 
-          <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <article class="card card--pad">
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <h3 class="card-title">vMix</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-studiocoast-vmix</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.5.2</span>
+                <span class="chip">v0.5.2</span>
               </div>
               <p class="card-text">
                 vMixのTCP API（Web Controller、既定ポート8099）に接続し、Input、Mix、オーバーレイ、録画・配信をキーから操作します。複数台を名前付きで登録できます。
@@ -192,7 +194,7 @@
                   <h3 class="card-title">ATEM</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-bmd-atem</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.5.1</span>
+                <span class="chip">v0.5.1</span>
               </div>
               <p class="card-text">
                 Cut / Auto、Program / Preview、DSK、AUX、Media Playerをキーとダイヤルに割り当てます。Program / Previewキーは実機のバス状態に合わせて色が変わります。
@@ -214,7 +216,7 @@
                   <h3 class="card-title">OBS WebSocket</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-obs-websocket</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.3.1</span>
+                <span class="chip">v0.3.1</span>
               </div>
               <p class="card-text">
                 OBS Studio 30.2以降に同梱のobs-websocket 5.5に接続します。シーン切り替え、配信・録画、音声ミュート、スタジオモードに対応し、複数のOBSを名前付きで登録できます。
@@ -235,7 +237,7 @@
                   <h3 class="card-title">Roland V-160HD</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-roland-v160hd</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.4.0</span>
+                <span class="chip">v0.4.0</span>
               </div>
               <p class="card-text">
                 LAN（TCP 8023）経由でV-160HDを操作します。PGM / PRVの切り替え、CUT / AUTO、PinP・DSK、プリセットメモリ、PTZに対応します。
@@ -257,7 +259,7 @@
                   <h3 class="card-title">Roland V-60HD</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-roland-v60hd</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.3.0</span>
+                <span class="chip">v0.3.0</span>
               </div>
               <p class="card-text">V-160HDと同じ操作系です。LAN経由でPGM / PRV / AUXの切り替え、PinP・SPLIT・DSK、オーディオを操作します。</p>
               <ul class="mt-4 space-y-1.5 text-xs text-zinc-500">
@@ -277,7 +279,7 @@
                   <h3 class="card-title">Roland V-1-4K</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-roland-v1-4k</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.4.1</span>
+                <span class="chip">v0.4.1</span>
               </div>
               <p class="card-text">
                 LAN CONTROL（TCP 8023、8文字のパスワード）でV-1-4Kに接続します。PGM / PSTのクロスポイント、CUT / AUTO、DSK・PinP・SPLIT・ROI、オーディオ、PTZに対応します。ダイヤルではビデオフェーダーやトランジション時間を調整できます。
@@ -299,7 +301,7 @@
                   <h3 class="card-title">Panasonic KAIROS</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-panasonic-kairos</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.4.0</span>
+                <span class="chip">v0.4.0</span>
               </div>
               <p class="card-text">
                 KAIROSのREST APIに接続し、マクロ再生、スナップショット呼び出し、Cut / Auto、AUX、レイヤーソース、マルチビューアプリセットを割り当てます。
@@ -321,7 +323,7 @@
                   <h3 class="card-title">HyperDeck</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-bmd-hyperdeck</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.4.1</span>
+                <span class="chip">v0.4.1</span>
               </div>
               <p class="card-text">
                 HyperDeck Ethernet Protocol（TCP 9993）で接続します。再生・録画・停止、スロットとクリップの選択、ファイル形式、タイムコード、状態監視に対応し、複数台を名前付きで登録できます。
@@ -343,7 +345,7 @@
                   <h3 class="card-title">Advanced HTTP Client</h3>
                   <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">streamdeck-advanced-http</p>
                 </div>
-                <span class="status-pill status-pill--active">v0.4.0</span>
+                <span class="chip">v0.4.0</span>
               </div>
               <p class="card-text">
                 キーとダイヤルから任意のHTTPリクエストを送ります。GET / POST / PUT / DELETE / PATCHなどに対応し、押したときと離したときで別のURLを指定できます。
@@ -427,7 +429,7 @@
 
           <div class="callout mt-6">
             <p>
-              vMixの場合: <strong>Settings → Web Controller</strong> でTCP APIを有効にします。既定の<code class="rounded bg-black/30 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-200">127.0.0.1:8099</code>は最初から登録されています。別PCのvMixはIPアドレスで追加してください。
+              vMixの場合: <strong>Settings → Web Controller</strong> でTCP APIを有効にします。既定の<code class="rounded px-1.5 py-0.5 font-mono text-[0.85em]">127.0.0.1:8099</code>は最初から登録されています。別PCのvMixはIPアドレスで追加してください。
             </p>
           </div>
         </div>
